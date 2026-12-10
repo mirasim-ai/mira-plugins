@@ -1,6 +1,6 @@
 {
   "name": "mindmap-viewer",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Interactive mindmap viewer, synchronized outline side panel, and Markdown export for Mira.",
   "author": {
     "name": "Mira"
@@ -11,6 +11,7 @@
       "displayName": "Mindmap Viewer",
       "displayNameZh": "思维导图查看器",
       "descriptionZh": "交互式画布查看 .mindmap.json / .mm 思维导图，支持大纲联动与智能体扩写",
+      "icon": "pro.mira/icon.png",
       "cover": "pro.mira/cover.png",
       "permissions": [
         "artifact:read",
