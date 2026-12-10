@@ -1,0 +1,19 @@
+{
+  "name": "starter-kit",
+  "version": "1.0.0",
+  "description": "A pack of Mira's first official plugins: the mindmap viewer and the video studio.",
+  "author": { "name": "Mira" },
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "Starter kit",
+      "displayNameZh": "官方入门合集",
+      "descriptionZh": "思维导图查看器和视频工作室，一次装齐",
+      "pack": [
+        "mindmap-viewer@mira-official",
+        "video-studio@mira-official"
+      ],
+      "contributes": {}
+    }
+  }
+}

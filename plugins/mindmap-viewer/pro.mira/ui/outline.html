@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>导图大纲</title>
+  <style>
+    html, body { height: 100%; margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+    .wrap { display: flex; flex-direction: column; height: 100%; }
+    .list { flex: 1; overflow: auto; padding: 8px; }
+    .item { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
+    .item:hover { background: var(--secondary); }
+    .item.active { background: var(--accent); font-weight: 600; }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--primary); flex-shrink: 0; }
+    .foot { border-top: 1px solid var(--border); padding: 10px; background: var(--card); display: flex; flex-direction: column; gap: 6px; }
+    .foot .hint { font-size: 11.5px; color: var(--muted-foreground); }
+    .btn { border: 1px solid var(--border); background: var(--primary); color: var(--primary-foreground); border-radius: 7px; padding: 6px 10px; font-size: 12px; cursor: pointer; font-weight: 500; }
+    .btn:disabled { opacity: 0.5; cursor: default; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="list" id="list">正在加载大纲…</div>
+    <div class="foot">
+      <div class="hint" id="selHint">点选任意节点与画布联动</div>
+      <button class="btn" id="handoffBtn" disabled>让智能体扩写此节点</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var listEl = document.getElementById('list');
+      var selHint = document.getElementById('selHint');
+      var handoffBtn = document.getElementById('handoffBtn');
+      var flat = [];
+      var activeId = null;
+
+      function flatten(node, depth, prefix) {
+        var id = node.id || prefix;
+        var label = String(node.label || node.title || node.text || '节点');
+        flat.push({ id: id, label: label, note: node.note || '', depth: depth });
+        var kids = Array.isArray(node.children) ? node.children : [];
+        for (var i = 0; i < kids.length; i++) flatten(kids[i], depth + 1, id + '.' + i);
+      }
+
+      function draw() {
+        listEl.innerHTML = '';
+        for (var i = 0; i < flat.length; i++) {
+          (function (n) {
+            var div = document.createElement('div');
+            div.className = 'item' + (n.id === activeId ? ' active' : '');
+            div.style.paddingLeft = (8 + n.depth * 14) + 'px';
+            var dot = document.createElement('span');
+            dot.className = 'dot';
+            var span = document.createElement('span');
+            span.textContent = n.label;
+            div.appendChild(dot);
+            div.appendChild(span);
+            div.addEventListener('click', function () {
+              activeId = n.id;
+              selHint.textContent = '已选中：' + n.label;
+              handoffBtn.disabled = false;
+              space.artifact.setSelection({ id: n.id, label: n.label, note: n.note });
+              draw();
+            });
+            listEl.appendChild(div);
+          })(flat[i]);
+        }
+      }
+
+      function load() {
+        space.artifact.text().then(function (r) {
+          flat = [];
+          var root = JSON.parse((r && r.text) || '{}');
+          flatten(root, 0, 'n0');
+          draw();
+        }).catch(function () {
+          listEl.textContent = '未能读取大纲';
+        });
+      }
+
+      handoffBtn.addEventListener('click', function () {
+        var cur = null;
+        for (var i = 0; i < flat.length; i++) if (flat[i].id === activeId) cur = flat[i];
+        if (!cur) return;
+        handoffBtn.disabled = true;
+        // The prompt is the manifest's `expand-branch` template; the page only names the action and hands over the selection.
+        space.artifact.handoff('expand-branch', cur.label).then(function () {
+          space.ui.toast('已交给智能体扩写「' + cur.label + '」');
+          handoffBtn.disabled = false;
+        }).catch(function (err) {
+          space.ui.toast((err && err.message) || '交给智能体失败');
+          handoffBtn.disabled = false;
+        });
+      });
+
+      space.artifact.onSelection(function (sel) {
+        if (!sel || !sel.id) return;
+        activeId = sel.id;
+        selHint.textContent = '已选中：' + (sel.label || sel.id);
+        handoffBtn.disabled = false;
+        draw();
+      });
+
+      space.artifact.onChange(load);
+      load();
+    })();
+  </script>
+</body>
+</html>

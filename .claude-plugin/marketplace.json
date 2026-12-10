@@ -1,0 +1,75 @@
+{
+  "name": "mira-official",
+  "description": "Mira 官方插件 · Official Mira plugins",
+  "owner": {
+    "name": "Mira",
+    "url": "https://mira.pro"
+  },
+  "plugins": [
+    {
+      "name": "mindmap-viewer",
+      "version": "1.0.0",
+      "description": "交互式思维导图画布查看器、同步大纲侧边面板与 Markdown 导出",
+      "category": "productivity",
+      "author": "Mira",
+      "homepage": "https://mira.pro",
+      "source": "./plugins/mindmap-viewer",
+      "pro.mira": {
+        "titleZh": "思维导图查看器",
+        "descriptionZh": "以交互式画布和大纲面板浏览 .mindmap.json / .mm 思维导图",
+        "kinds": [
+          "viewer",
+          "panel",
+          "action",
+          "command",
+          "keybinding"
+        ],
+        "files": {
+          "patterns": [
+            "*.mindmap.json",
+            "*.mm"
+          ]
+        },
+        "permissions": [
+          "artifact:read",
+          "artifact:handoff"
+        ]
+      }
+    },
+    {
+      "name": "video-studio",
+      "version": "1.0.0",
+      "description": "视频产物动作条：智能体去口癖剪辑、LibTV 衔接与章节笔记侧边面板",
+      "category": "media",
+      "author": "Mira",
+      "homepage": "https://mira.pro",
+      "source": "./plugins/video-studio",
+      "pro.mira": {
+        "titleZh": "视频工作室",
+        "descriptionZh": "为视频文件增加智能体去口癖、章节标记面板与 LibTV 外部精剪入口",
+        "kinds": [
+          "action",
+          "panel"
+        ],
+        "files": {
+          "kinds": [
+            "video"
+          ]
+        },
+        "permissions": [
+          "artifact:read",
+          "artifact:handoff"
+        ]
+      }
+    },
+    {
+      "name": "starter-kit",
+      "version": "1.0.0",
+      "description": "官方入门合集：思维导图查看器 + 视频工作室",
+      "category": "productivity",
+      "author": "Mira",
+      "homepage": "https://mira.pro",
+      "source": "./plugins/starter-kit"
+    }
+  ]
+}

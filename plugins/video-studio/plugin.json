@@ -1,0 +1,92 @@
+{
+  "name": "video-studio",
+  "version": "1.0.0",
+  "description": "Video artifact actions (agent filler-word cut, LibTV handoff) and chapter notes side panel.",
+  "author": {
+    "name": "Mira"
+  },
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "Video Studio",
+      "displayNameZh": "视频工作室",
+      "descriptionZh": "为视频文件增加智能体去口癖剪辑、章节笔记侧边面板与 LibTV 精剪入口",
+      "permissions": [
+        "artifact:read",
+        "artifact:handoff"
+      ],
+      "functions": {
+        "entry": "pro.mira/functions.js",
+        "timeoutSec": 15
+      },
+      "contributes": {
+        "actions": [
+          {
+            "id": "cut-filler",
+            "title": "Trim Filler Words",
+            "titleZh": "去掉口癖和停顿",
+            "files": {
+              "kinds": [
+                "video"
+              ]
+            },
+            "writes": true,
+            "confirmZh": "将把视频交给智能体识别口癖和长停顿并剪辑生成新版本（不覆盖原文件），确认继续？",
+            "run": {
+              "agent": {
+                "prompt": "请分析视频文件 {name}（路径：{file}），识别其中的口癖（嗯、啊、那个等）与超过 1.5 秒的长停顿，使用 ffmpeg 剪辑并另存为新的视频版本，不要覆盖原文件。用户标注参考：{selection}",
+                "to": "source"
+              }
+            }
+          },
+          {
+            "id": "open-libtv",
+            "title": "Continue in LibTV",
+            "titleZh": "在 LibTV 精剪",
+            "files": {
+              "kinds": [
+                "video"
+              ]
+            },
+            "run": {
+              "fn": "openLibTv"
+            }
+          },
+          {
+            "id": "inspect-meta",
+            "title": "Video Info",
+            "titleZh": "查看视频大小与哈希",
+            "files": {
+              "kinds": [
+                "video"
+              ]
+            },
+            "run": {
+              "fn": "inspectMeta"
+            }
+          }
+        ],
+        "panels": [
+          {
+            "id": "chapters",
+            "title": "Chapters & Notes",
+            "titleZh": "章节与剪辑笔记",
+            "files": {
+              "kinds": [
+                "video"
+              ]
+            },
+            "ui": "pro.mira/ui/chapters.html",
+            "surfaces": [
+              "desktop",
+              "web"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "homepage": "https://mira.pro",
+  "repository": "https://github.com/mirasim-ai/mira-plugins",
+  "license": "MIT"
+}

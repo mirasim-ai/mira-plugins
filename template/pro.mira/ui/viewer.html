@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>字数阅读器</title>
+  <style>
+    /* Mira hands its theme in as CSS variables, so the page follows light and dark mode. */
+    html, body { height: 100%; margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+    .bar { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted-foreground); }
+    pre { margin: 0; padding: 12px; white-space: pre-wrap; word-break: break-word; font: 13px/1.6 var(--font-sans); }
+  </style>
+</head>
+<body>
+  <div class="bar" id="stats">正在读取…</div>
+  <pre id="text"></pre>
+  <script>
+    // `space` is provided by Mira inside the sandbox. `space.artifact` is the file this viewer was opened on.
+    (function () {
+      var stats = document.getElementById('stats');
+      var pre = document.getElementById('text');
+      function load() {
+        space.artifact.text().then(function (r) {
+          var text = (r && r.text) || '';
+          pre.textContent = text;
+          stats.textContent = text.length + ' 个字符 · ' + text.split(/\n/).length + ' 行';
+        }).catch(function () {
+          stats.textContent = '读不到这个文件';
+        });
+      }
+      space.artifact.onChange(load); // the file changed on disk: read it again
+      load();
+    })();
+  </script>
+</body>
+</html>

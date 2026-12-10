@@ -1,0 +1,39 @@
+{
+  "name": "my-plugin",
+  "version": "0.1.0",
+  "description": "A starting point for a Mira plugin: a viewer for .txt files and an action that counts words.",
+  "author": { "name": "Your name" },
+  "license": "MIT",
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "Word Count",
+      "displayNameZh": "字数统计",
+      "descriptionZh": "用自己的查看器打开 .txt，并在动作条上统计字数",
+      "permissions": ["artifact:read"],
+      "functions": { "entry": "pro.mira/functions.js", "timeoutSec": 10 },
+      "contributes": {
+        "viewers": [
+          {
+            "id": "reader",
+            "title": "Word Count Reader",
+            "titleZh": "字数阅读器",
+            "files": { "patterns": ["*.txt"] },
+            "mode": "view",
+            "ui": "pro.mira/ui/viewer.html",
+            "surfaces": ["desktop", "web", "phone"]
+          }
+        ],
+        "actions": [
+          {
+            "id": "count",
+            "title": "Count Words",
+            "titleZh": "统计字数",
+            "files": { "patterns": ["*.txt", "*.md"] },
+            "run": { "fn": "countWords" }
+          }
+        ]
+      }
+    }
+  }
+}

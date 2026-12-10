@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>章节与剪辑笔记</title>
+  <style>
+    html, body { height: 100%; margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+    .wrap { display: flex; flex-direction: column; height: 100%; padding: 10px; gap: 8px; }
+    .meta { font-size: 12px; color: var(--muted-foreground); padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .row { display: flex; gap: 6px; }
+    input { flex: 1; min-width: 0; border: 1px solid var(--border); background: var(--card); color: var(--foreground); border-radius: 6px; padding: 6px 8px; font-size: 12px; }
+    .btn { border: 1px solid var(--border); background: var(--primary); color: var(--primary-foreground); border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+    .list { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+    .card { padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); font-size: 12px; cursor: pointer; }
+    .card.sel { border-color: var(--primary); background: var(--accent); }
+    .ts { font-family: var(--font-mono); color: var(--primary); font-weight: 600; margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="meta" id="meta">正在读取视频信息…</div>
+    <div class="row">
+      <input id="ts" placeholder="00:15" style="max-width:68px" />
+      <input id="note" placeholder="记一条剪辑意见或章节…" />
+      <button class="btn" id="add">添加</button>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+  <script>
+    (function () {
+      var metaEl = document.getElementById('meta');
+      var listEl = document.getElementById('list');
+      var tsInput = document.getElementById('ts');
+      var noteInput = document.getElementById('note');
+      var addBtn = document.getElementById('add');
+      var storageKey = 'chapters:default';
+      var items = [];
+      var selectedIdx = -1;
+
+      function render() {
+        listEl.innerHTML = '';
+        if (!items.length) {
+          listEl.innerHTML = '<div style="color:var(--muted-foreground);font-size:12px;padding:8px 0">还没有章节笔记，添加后点选可带入动作条</div>';
+          return;
+        }
+        for (var i = 0; i < items.length; i++) {
+          (function (idx, it) {
+            var card = document.createElement('div');
+            card.className = 'card' + (idx === selectedIdx ? ' sel' : '');
+            card.innerHTML = '<span class="ts">' + it.ts + '</span><span>' + it.note.replace(/</g, '&lt;') + '</span>';
+            card.addEventListener('click', function () {
+              selectedIdx = idx;
+              space.artifact.setSelection(it.ts + ' ' + it.note);
+              render();
+            });
+            listEl.appendChild(card);
+          })(i, items[i]);
+        }
+      }
+
+      addBtn.addEventListener('click', function () {
+        var ts = (tsInput.value || '00:00').trim();
+        var note = (noteInput.value || '').trim();
+        if (!note) return;
+        items.push({ ts: ts, note: note });
+        tsInput.value = '';
+        noteInput.value = '';
+        render();
+        space.storage.set(storageKey, items).catch(function () {});
+      });
+
+      space.artifact.info().then(function (info) {
+        metaEl.textContent = info.name + ' · ' + (info.size / (1024 * 1024)).toFixed(2) + ' MB';
+        storageKey = 'chapters:' + (info.hash || info.name).slice(0, 16);
+        return space.storage.get(storageKey);
+      }).then(function (saved) {
+        if (Array.isArray(saved)) items = saved;
+        render();
+      }).catch(function () {
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>

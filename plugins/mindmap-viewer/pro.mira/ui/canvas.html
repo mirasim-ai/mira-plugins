@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>思维导图画布</title>
+  <style>
+    html, body { height: 100%; margin: 0; overflow: hidden; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+    .wrap { display: flex; flex-direction: column; height: 100%; }
+    .bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--card); font-size: 12px; }
+    .bar .name { font-weight: 600; margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar .stat { color: var(--muted-foreground); }
+    .btn { border: 1px solid var(--border); background: var(--background); color: var(--foreground); border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+    .btn:hover { background: var(--secondary); }
+    .stage { position: relative; flex: 1; overflow: auto; cursor: grab; background-image: radial-gradient(color-mix(in srgb, var(--foreground) 10%, transparent) 1px, transparent 1px); background-size: 20px 20px; }
+    .stage:active { cursor: grabbing; }
+    svg { display: block; min-width: 100%; min-height: 100%; }
+    .edge { fill: none; stroke: color-mix(in srgb, var(--foreground) 24%, transparent); stroke-width: 1.8; }
+    .node rect { rx: 9; ry: 9; stroke-width: 1.4; cursor: pointer; transition: filter 0.15s ease; }
+    .node:hover rect { filter: brightness(1.06); }
+    .node text { font-size: 13px; fill: var(--foreground); pointer-events: none; dominant-baseline: central; }
+    .node.root text { font-weight: 650; fill: var(--primary-foreground); }
+    .node.selected rect { stroke: var(--primary); stroke-width: 2.5; }
+    .note-box { position: absolute; right: 14px; bottom: 14px; max-width: 280px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); box-shadow: 0 6px 24px rgba(0,0,0,0.12); font-size: 12px; line-height: 1.5; }
+    .note-box .t { font-weight: 600; margin-bottom: 4px; }
+    .empty { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--muted-foreground); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <span class="name" id="fileName">思维导图</span>
+      <span class="stat" id="stats"></span>
+      <button class="btn" id="zoomOut">−</button>
+      <button class="btn" id="zoomFit">适应画布</button>
+      <button class="btn" id="zoomIn">+</button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="empty" id="status">正在加载思维导图…</div>
+      <div class="note-box" id="noteBox" style="display:none">
+        <div class="t" id="noteTitle"></div>
+        <div id="noteText"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var PALETTE = ['var(--viz-series-1)', 'var(--viz-series-2)', 'var(--viz-series-3)', 'var(--viz-series-4)', 'var(--viz-series-5)', 'var(--viz-series-6)'];
+      var stage = document.getElementById('stage');
+      var statusEl = document.getElementById('status');
+      var statsEl = document.getElementById('stats');
+      var nameEl = document.getElementById('fileName');
+      var noteBox = document.getElementById('noteBox');
+      var noteTitle = document.getElementById('noteTitle');
+      var noteText = document.getElementById('noteText');
+      var scale = 1;
+      var selectedId = null;
+      var treeData = null;
+      var svgEl = null;
+
+      function assignIds(node, prefix) {
+        if (!node.id) node.id = prefix;
+        var kids = Array.isArray(node.children) ? node.children : [];
+        for (var i = 0; i < kids.length; i++) assignIds(kids[i], prefix + '.' + i);
+      }
+
+      function parseMmXml(xml) {
+        var doc = new DOMParser().parseFromString(xml, 'text/xml');
+        var rootNode = doc.querySelector('map > node') || doc.querySelector('node');
+        if (!rootNode) throw new Error('无效的 .mm 导图文件');
+        function toObj(el) {
+          var children = [];
+          for (var i = 0; i < el.children.length; i++) {
+            if (el.children[i].tagName.toLowerCase() === 'node') children.push(toObj(el.children[i]));
+          }
+          return { label: el.getAttribute('TEXT') || '节点', children: children };
+        }
+        return toObj(rootNode);
+      }
+
+      function countNodes(n) {
+        var c = 1;
+        var kids = Array.isArray(n.children) ? n.children : [];
+        for (var i = 0; i < kids.length; i++) c += countNodes(kids[i]);
+        return c;
+      }
+
+      function layoutTree(root) {
+        var nodes = [];
+        var edges = [];
+        var ROW_H = 44;
+        var COL_W = 220;
+        var leafY = 36;
+
+        function place(node, depth, branchIdx) {
+          var kids = Array.isArray(node.children) ? node.children : [];
+          var label = String(node.label || node.title || node.text || '节点');
+          var w = Math.max(96, Math.min(200, label.length * 11 + 32));
+          var x = 40 + depth * COL_W;
+          var y;
+          if (!kids.length) {
+            y = leafY;
+            leafY += ROW_H;
+          } else {
+            var childPos = [];
+            for (var i = 0; i < kids.length; i++) {
+              var b = depth === 0 ? i : branchIdx;
+              childPos.push(place(kids[i], depth + 1, b));
+            }
+            y = (childPos[0].y + childPos[childPos.length - 1].y) / 2;
+            for (var j = 0; j < childPos.length; j++) {
+              edges.push({ x1: x + w, y1: y, x2: childPos[j].x, y2: childPos[j].y, color: PALETTE[(depth === 0 ? j : branchIdx) % PALETTE.length] });
+            }
+          }
+          var placed = { id: node.id, label: label, note: node.note || '', depth: depth, branch: branchIdx, x: x, y: y, w: w, h: 32 };
+          nodes.push(placed);
+          return placed;
+        }
+
+        place(root, 0, 0);
+        var maxX = 400, maxY = Math.max(300, leafY + 40);
+        for (var k = 0; k < nodes.length; k++) {
+          if (nodes[k].x + nodes[k].w + 60 > maxX) maxX = nodes[k].x + nodes[k].w + 60;
+        }
+        return { nodes: nodes, edges: edges, width: maxX, height: maxY };
+      }
+
+      function render() {
+        if (!treeData) return;
+        var laid = layoutTree(treeData);
+        var ns = 'http://www.w3.org/2000/svg';
+        if (svgEl && svgEl.parentNode) svgEl.parentNode.removeChild(svgEl);
+        statusEl.style.display = 'none';
+
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('width', String(Math.round(laid.width * scale)));
+        svg.setAttribute('height', String(Math.round(laid.height * scale)));
+        svg.setAttribute('viewBox', '0 0 ' + laid.width + ' ' + laid.height);
+        svgEl = svg;
+
+        for (var i = 0; i < laid.edges.length; i++) {
+          var e = laid.edges[i];
+          var mid = (e.x1 + e.x2) / 2;
+          var path = document.createElementNS(ns, 'path');
+          path.setAttribute('class', 'edge');
+          path.setAttribute('d', 'M ' + e.x1 + ' ' + e.y1 + ' C ' + mid + ' ' + e.y1 + ', ' + mid + ' ' + e.y2 + ', ' + e.x2 + ' ' + e.y2);
+          path.setAttribute('stroke', e.color);
+          svg.appendChild(path);
+        }
+
+        for (var j = 0; j < laid.nodes.length; j++) {
+          (function (n) {
+            var g = document.createElementNS(ns, 'g');
+            g.setAttribute('class', 'node' + (n.depth === 0 ? ' root' : '') + (n.id === selectedId ? ' selected' : ''));
+            g.setAttribute('data-node-id', n.id);
+            var rect = document.createElementNS(ns, 'rect');
+            rect.setAttribute('x', String(n.x));
+            rect.setAttribute('y', String(n.y - n.h / 2));
+            rect.setAttribute('width', String(n.w));
+            rect.setAttribute('height', String(n.h));
+            if (n.depth === 0) {
+              rect.setAttribute('fill', 'var(--primary)');
+              rect.setAttribute('stroke', 'var(--primary)');
+            } else {
+              rect.setAttribute('fill', 'var(--card)');
+              rect.setAttribute('stroke', PALETTE[n.branch % PALETTE.length]);
+            }
+            var txt = document.createElementNS(ns, 'text');
+            txt.setAttribute('x', String(n.x + 12));
+            txt.setAttribute('y', String(n.y));
+            txt.textContent = n.label.length > 16 ? n.label.slice(0, 15) + '…' : n.label;
+            g.appendChild(rect);
+            g.appendChild(txt);
+            g.addEventListener('click', function () {
+              selectNode(n, true);
+            });
+            svg.appendChild(g);
+          })(laid.nodes[j]);
+        }
+        stage.insertBefore(svg, noteBox);
+      }
+
+      function selectNode(node, broadcast) {
+        selectedId = node ? node.id : null;
+        if (node && node.note) {
+          noteTitle.textContent = node.label;
+          noteText.textContent = node.note;
+          noteBox.style.display = 'block';
+        } else {
+          noteBox.style.display = 'none';
+        }
+        render();
+        if (broadcast && node) {
+          space.artifact.setSelection({ id: node.id, label: node.label, note: node.note || '' });
+        }
+      }
+
+      function loadFile() {
+        var meta = space.artifact.meta();
+        if (meta && meta.name) nameEl.textContent = meta.name;
+        space.artifact.text().then(function (r) {
+          var text = (r && r.text) || '';
+          try {
+            treeData = text.trim().charAt(0) === '<' ? parseMmXml(text) : JSON.parse(text);
+            assignIds(treeData, 'n0');
+            statsEl.textContent = countNodes(treeData) + ' 个节点';
+            render();
+          } catch (err) {
+            statusEl.style.display = 'flex';
+            statusEl.textContent = '无法解析思维导图：' + err.message;
+          }
+        }).catch(function (err) {
+          statusEl.style.display = 'flex';
+          statusEl.textContent = '读取失败：' + (err && err.message ? err.message : '未知错误');
+        });
+      }
+
+      document.getElementById('zoomIn').addEventListener('click', function () { scale = Math.min(2, scale + 0.15); render(); });
+      document.getElementById('zoomOut').addEventListener('click', function () { scale = Math.max(0.5, scale - 0.15); render(); });
+      document.getElementById('zoomFit').addEventListener('click', function () { scale = 1; stage.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); render(); });
+
+      space.artifact.onSelection(function (sel) {
+        if (!sel || !sel.id || !treeData) return;
+        selectedId = sel.id;
+        if (sel.note) {
+          noteTitle.textContent = sel.label || sel.id;
+          noteText.textContent = sel.note;
+          noteBox.style.display = 'block';
+        } else {
+          noteBox.style.display = 'none';
+        }
+        render();
+      });
+
+      space.ui.onCommand(function (cmd) {
+        if (cmd === 'fit-view') {
+          scale = 1;
+          stage.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+          render();
+          space.ui.toast('已适应思维导图画布');
+        }
+      });
+
+      space.artifact.onChange(loadFile);
+      loadFile();
+    })();
+  </script>
+</body>
+</html>

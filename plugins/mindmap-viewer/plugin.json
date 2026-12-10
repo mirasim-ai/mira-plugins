@@ -1,0 +1,119 @@
+{
+  "name": "mindmap-viewer",
+  "version": "1.0.0",
+  "description": "Interactive mindmap viewer, synchronized outline side panel, and Markdown export for Mira.",
+  "author": {
+    "name": "Mira"
+  },
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "Mindmap Viewer",
+      "displayNameZh": "思维导图查看器",
+      "descriptionZh": "交互式画布查看 .mindmap.json / .mm 思维导图，支持大纲联动与智能体扩写",
+      "permissions": [
+        "artifact:read",
+        "artifact:handoff"
+      ],
+      "functions": {
+        "entry": "pro.mira/functions.js",
+        "timeoutSec": 15
+      },
+      "contributes": {
+        "viewers": [
+          {
+            "id": "canvas",
+            "title": "Mindmap Canvas",
+            "titleZh": "思维导图画布",
+            "files": {
+              "patterns": [
+                "*.mindmap.json",
+                "*.mm"
+              ]
+            },
+            "mode": "view",
+            "ui": "pro.mira/ui/canvas.html",
+            "surfaces": [
+              "desktop",
+              "web",
+              "phone"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "outline",
+            "title": "Mindmap Outline",
+            "titleZh": "导图大纲",
+            "files": {
+              "patterns": [
+                "*.mindmap.json",
+                "*.mm"
+              ]
+            },
+            "ui": "pro.mira/ui/outline.html",
+            "surfaces": [
+              "desktop",
+              "web"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "export-md",
+            "title": "Summarize Outline",
+            "titleZh": "统计导图结构",
+            "files": {
+              "patterns": [
+                "*.mindmap.json",
+                "*.mm"
+              ]
+            },
+            "run": {
+              "fn": "exportMarkdown"
+            }
+          },
+          {
+            "id": "expand-branch",
+            "title": "Expand with Agent",
+            "titleZh": "让智能体扩写分支",
+            "files": {
+              "patterns": [
+                "*.mindmap.json",
+                "*.mm"
+              ]
+            },
+            "writes": true,
+            "confirmZh": "将把当前思维导图及选中节点交给智能体补充子节点并更新文件，确认继续？",
+            "run": {
+              "agent": {
+                "prompt": "请阅读思维导图文件 {name}（路径：{file}），围绕当前选中的主题补充 2–3 条具体可执行的子节点并保持合法的 mindmap.json 结构。当前选中：{selection}",
+                "to": "source"
+              }
+            }
+          }
+        ],
+        "commands": [
+          {
+            "id": "fit-view",
+            "title": "Mindmap: Fit to Canvas",
+            "titleZh": "思维导图：适应画布",
+            "run": {
+              "fn": "pingFit"
+            }
+          }
+        ],
+        "keybindings": [
+          {
+            "command": "fit-view",
+            "key": "mod+alt+0",
+            "when": "viewer"
+          }
+        ]
+      }
+    }
+  },
+  "homepage": "https://mira.pro",
+  "repository": "https://github.com/mirasim-ai/mira-plugins",
+  "license": "MIT"
+}
