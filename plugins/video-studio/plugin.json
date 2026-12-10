@@ -1,6 +1,6 @@
 {
   "name": "video-studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Video artifact actions (agent filler-word cut, LibTV handoff) and chapter notes side panel.",
   "author": {
     "name": "Mira"
@@ -11,6 +11,7 @@
       "displayName": "Video Studio",
       "displayNameZh": "视频工作室",
       "descriptionZh": "为视频文件增加智能体去口癖剪辑、章节笔记侧边面板与 LibTV 精剪入口",
+      "cover": "pro.mira/cover.png",
       "permissions": [
         "artifact:read",
         "artifact:handoff"

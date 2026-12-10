@@ -20,6 +20,8 @@
 |---|---|
 | `apiVersion` | 现在是 `1` |
 | `displayName` / `displayNameZh` | 卡片上显示的名字 |
+| `icon` | 图标，`pro.mira/` 里的 PNG / JPEG / WebP，正方形，≤ 128 KB |
+| `cover` | 封面，卡片和详情上整幅显示：最好是它干活时的截图，约 16:9（如 1200×675），≤ 1 MB |
 | `descriptionZh` | 中文说明 |
 | `permissions` | 要的权限，见下文。装的人会先看到这张单子 |
 | `net` | 函数要访问的域名，例如 `["api.example.com"]`；不写就不能联网 |
