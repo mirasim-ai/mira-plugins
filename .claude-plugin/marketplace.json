@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "mindmap-viewer",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "交互式思维导图画布查看器、同步大纲侧边面板与 Markdown 导出",
       "category": "productivity",
       "author": "Mira",
@@ -38,7 +38,7 @@
     },
     {
       "name": "video-studio",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "视频产物动作条：智能体去口癖剪辑、LibTV 衔接与章节笔记侧边面板",
       "category": "media",
       "author": "Mira",
