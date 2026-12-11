@@ -1,0 +1,30 @@
+{
+  "name": "tuanzi-pet",
+  "version": "1.0.0",
+  "description": "Tuanzi, Mira's desktop pet: a flat, hand-drawn indigo blob with two white eyes. Nine animation rows (idle, run, wave, jump, failed, waiting, working, checking) plus 16-direction cursor gaze, in the Codex v2 pet layout.",
+  "author": {
+    "name": "Mira"
+  },
+  "license": "MIT",
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "Tuanzi",
+      "displayNameZh": "团子",
+      "descriptionZh": "Mira 的桌面宠物：一团手绘风的靛蓝小团子，两只白眼睛，别的什么都没有。待机、跑、招手、跳、失败、等待、干活、检查和 16 向眼神，全靠姿势和眼睛表达。纯外观，不要任何权限。",
+      "icon": "pro.mira/icon.png",
+      "cover": "pro.mira/cover.png",
+      "contributes": {
+        "pets": [
+          {
+            "id": "tuanzi",
+            "title": "Tuanzi",
+            "titleZh": "团子",
+            "sheet": "pro.mira/pets/tuanzi.webp",
+            "sheetVersion": 2
+          }
+        ]
+      }
+    }
+  }
+}

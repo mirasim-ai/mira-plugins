@@ -10,7 +10,8 @@ English summary is [below](#english).
 |---|---|
 | `plugins/mindmap-viewer` | 思维导图查看器：用画布打开 `.mindmap.json` / `.mm`，右侧大纲联动，可让智能体扩写选中的分支 |
 | `plugins/video-studio` | 视频工作室：给视频文件加动作条（智能体去口癖、查看大小与哈希）和章节笔记面板 |
-| `plugins/starter-kit` | 官方入门合集：上面两个一次装齐 |
+| `plugins/tuanzi-pet` | 团子：Mira 的桌面宠物，一团手绘风的靛蓝小团子，随会话的空闲、运行、等待、失败换动作（纯外观，不要权限） |
+| `plugins/starter-kit` | 官方入门合集：思维导图查看器和视频工作室一次装齐 |
 | `template/` | 写新插件的起点：一个 `.txt` 查看器和一个统计字数的动作 |
 | `samples/` | 试用插件的示例文件 |
 | `docs/` | [清单写法](docs/manifest.md)、[上架说明](docs/publishing.md) |
@@ -57,7 +58,8 @@ Plugins maintained by the [Mira](https://mira.pro) team, plus a template and doc
 
 - `plugins/mindmap-viewer` — an interactive canvas for `.mindmap.json` / `.mm` files, with a synced outline panel and an "expand with agent" action.
 - `plugins/video-studio` — actions for video files (agent filler-word trim, size and hash info) and a chapter-notes panel.
-- `plugins/starter-kit` — a pack that installs both.
+- `plugins/tuanzi-pet` — Tuanzi, Mira's desktop pet: a hand-drawn indigo blob that changes its animation with your sessions (idle, working, waiting, failed). Appearance only, no permissions.
+- `plugins/starter-kit` — a pack that installs the mindmap viewer and the video studio.
 - `template/` — a starting point: a viewer for `.txt` files and a word-count action.
 
 **Install in Mira:** open Extensions → *Add your own* → *Sources*, add `mirasim-ai/mira-plugins`, then install from the Plugins tab. Mira shows what a plugin asks for before installing it. Plugins are rolling out gradually; if you do not see the Plugins tab yet, it is on its way.
