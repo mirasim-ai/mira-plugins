@@ -63,6 +63,22 @@
       }
     },
     {
+      "name": "tuanzi-pet",
+      "version": "1.0.0",
+      "description": "桌面宠物团子：手绘风的靛蓝小团子，随会话状态换动作",
+      "category": "appearance",
+      "author": "Mira",
+      "homepage": "https://mira.pro",
+      "source": "./plugins/tuanzi-pet",
+      "pro.mira": {
+        "titleZh": "团子",
+        "descriptionZh": "Mira 的桌面宠物：一团手绘风的靛蓝小团子，随会话的空闲、运行、等待、失败换动作",
+        "kinds": [
+          "pet"
+        ]
+      }
+    },
+    {
       "name": "starter-kit",
       "version": "1.0.0",
       "description": "官方入门合集：思维导图查看器 + 视频工作室",
