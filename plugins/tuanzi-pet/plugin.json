@@ -1,6 +1,6 @@
 {
   "name": "tuanzi-pet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Tuanzi, Mira's desktop pet: a flat, hand-drawn indigo blob with two white eyes. Nine animation rows (idle, run, wave, jump, failed, waiting, working, checking) plus 16-direction cursor gaze, in the Codex v2 pet layout.",
   "author": {
     "name": "Mira"
