@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'">
+<title>HTML 点选改字 · 试用</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --font-sans: -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  --background: light-dark(#fff,#1d1d1e);
+  --foreground: light-dark(#1c2226,#f4f4f4);
+  --primary: light-dark(#2457ce,#c5d7ff);
+  --primary-foreground: light-dark(white,#132243);
+  --muted-foreground: light-dark(#656970,#b7babc);
+  --muted: #87878722;
+  --card: light-dark(#f5f6f7,#29292a);
+  --border: #9994;
+  --accent: light-dark(#ecf3ff,#273555);
+  --destructive: light-dark(#be3030,#ffaaaa);
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--background); color:var(--foreground) }
+#trial { display:flex; align-items:center; gap:12px; padding:6px 14px; border-bottom:1px solid var(--border); background:var(--card) }
+#trial b { font-weight:600 }
+#trial small { flex:1; font-size:12px; color:var(--muted-foreground) }
+#trial button { background:var(--background); border:1px solid var(--border) }
+#result { width:min(500px,94vw) }
+#result textarea { height:24vh; font:12px/1.5 monospace }
+#result .row { flex-wrap:wrap }
+#result a { color:var(--blue); margin-right:auto }
+@media(max-width:600px) { #trial b { display:none } }
+</style>
+</head>
+<body>
+<header id="trial">
+  <b>HTML 点选改字 · {{version}}</b>
+  <small data-text="trialHint"></small>
+  <button data-label="open" id="open"><span></span></button>
+  <input type="file" accept=".htm,.html,text/html" id="local" hidden>
+</header>
+<dialog id="result" aria-labelledby="exportHint">
+  <p id="exportHint" data-text="exportHint"></p>
+  <textarea id="payload" readonly spellcheck="false" aria-labelledby="exportHint"></textarea>
+  <div class="row">
+    <a id="download" data-text="download" download></a>
+    <button id="closeResult" data-label="close"><span></span></button>
+    <button class="primary" id="copyText" data-label="copyText"></button>
+  </div>
+</dialog>
+<script type="application/json" id="sample">{{sample}}</script>
+{{editor}}
+</body>
+</html>

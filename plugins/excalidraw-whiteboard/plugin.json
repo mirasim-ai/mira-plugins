@@ -1,0 +1,70 @@
+{
+  "name": "excalidraw-whiteboard",
+  "version": "1.0.0",
+  "description": "Draw diagrams offline, import Mermaid flowcharts, edit .excalidraw files and export PNG or SVG.",
+  "author": {
+    "name": "Mira Official"
+  },
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "Whiteboard",
+      "displayNameZh": "白板",
+      "descriptionZh": "离线绘图，导入 Mermaid 流程图，编辑和保存 .excalidraw 文件，导出 PNG 或 SVG。",
+      "permissions": [
+        "artifact:read",
+        "artifact:write"
+      ],
+      "contributes": {
+        "viewers": [
+          {
+            "id": "editor",
+            "title": "Whiteboard",
+            "titleZh": "白板",
+            "files": {
+              "patterns": [
+                "*.excalidraw"
+              ]
+            },
+            "mode": "edit",
+            "ui": "pro.mira/ui/board.html",
+            "surfaces": [
+              "desktop",
+              "web"
+            ]
+          }
+        ],
+        "apps": [
+          {
+            "id": "new",
+            "title": "New whiteboard",
+            "titleZh": "新建白板",
+            "ui": "pro.mira/ui/board.html",
+            "surfaces": [
+              "desktop",
+              "web"
+            ]
+          }
+        ]
+      },
+      "cover": "pro.mira/assets/shot-1.png",
+      "screenshots": [
+        {
+          "src": "pro.mira/assets/shot-1.png",
+          "caption": "Open .excalidraw files directly in the offline whiteboard canvas with hand-drawn diagrams and save",
+          "captionZh": "打开 .excalidraw 文件直接进入完整离线白板画布，支持手绘流程图绘制与写回保存"
+        },
+        {
+          "src": "pro.mira/assets/shot-2.png",
+          "caption": "Select any shape to customize stroke, fill, style, and typography from the property panel",
+          "captionZh": "选中任意图形展开左侧属性栏，自由调整描边、背景色、填充样式与字体大小"
+        },
+        {
+          "src": "pro.mira/assets/shot-3.png",
+          "caption": "Import Mermaid flowchart syntax with live preview and insert directly as editable shapes",
+          "captionZh": "点顶栏 Mermaid 一键导入流程图语法并实时预览，插入画布后继续自由拖拽编辑"
+        }
+      ]
+    }
+  }
+}

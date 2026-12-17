@@ -1,0 +1,59 @@
+{
+  "name": "html-point-edit",
+  "version": "1.1.0",
+  "description": "Click text in an HTML file to edit it, then save the original or a copy.",
+  "author": {
+    "name": "Mira Official"
+  },
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "HTML Point Edit",
+      "displayNameZh": "HTML 点选改字",
+      "descriptionZh": "直接点选 HTML 页面上的文字进行修改，保存原件或另存副本。",
+      "permissions": [
+        "artifact:read",
+        "artifact:write"
+      ],
+      "contributes": {
+        "viewers": [
+          {
+            "id": "editor",
+            "title": "HTML Point Edit",
+            "titleZh": "HTML 点选改字",
+            "files": {
+              "patterns": [
+                "*.html",
+                "*.htm"
+              ]
+            },
+            "mode": "edit",
+            "ui": "pro.mira/ui/editor.html",
+            "surfaces": [
+              "desktop",
+              "web"
+            ]
+          }
+        ]
+      },
+      "cover": "pro.mira/assets/shot-1.png",
+      "screenshots": [
+        {
+          "src": "pro.mira/assets/shot-1.png",
+          "caption": "Click any heading or paragraph to edit inline, with undo, save a copy, and save back",
+          "captionZh": "点击页面任意标题或正文原地修改，支持撤销、另存副本与一键写回原文件"
+        },
+        {
+          "src": "pro.mira/assets/shot-2.png",
+          "caption": "Switch to the 390px mobile viewport to verify responsive wrapping before saving",
+          "captionZh": "一键切换 390px 手机视口实时核对移动端排版折行，修改后直接保存"
+        },
+        {
+          "src": "pro.mira/assets/shot-3.png",
+          "caption": "Opens on by default; toggle off anytime from the top-bar puzzle button to return to native preview",
+          "captionZh": "装完默认开启；点顶栏右上角拼图按钮可随时关闭回原生预览，并记住此文件开关"
+        }
+      ]
+    }
+  }
+}

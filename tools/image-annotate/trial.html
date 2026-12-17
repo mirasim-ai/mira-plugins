@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mira-trial" content="1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; form-action 'none'; base-uri 'none'">
+<title>图片轻标注 · 离线试用</title>
+<style>
+#trial {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  flex-shrink: 0;
+}
+#trial b { font-weight: 600; font-size: 13px; white-space: nowrap; }
+#trial small { flex: 1; font-size: 12px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#trial button { background: var(--background); border: 1px solid var(--border); min-height: 28px; font-size: 12.5px; }
+#export-dialog { width: min(390px, 94vw); }
+#export-dialog label { display: block; font-size: 12px; color: var(--muted-foreground); margin-top: 10px; }
+.export-meta { font-size: 12px; color: var(--muted-foreground); margin-top: 6px; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { #trial small { display: none; } }
+</style>
+</head>
+<body>
+<header id="trial">
+  <b>图片轻标注 · {{version}}</b>
+  <small data-text="trialHint"></small>
+  <button id="open-local" type="button">
+    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+    <span data-text="openLocal"></span>
+  </button>
+  <input id="local-file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden>
+</header>
+<dialog id="export-dialog" aria-labelledby="export-title">
+  <form id="export-form">
+    <strong id="export-title" data-text="exportTitle"></strong>
+    <label for="export-name" data-text="filename"></label>
+    <input id="export-name" maxlength="160" autocomplete="off">
+    <label for="export-format" data-text="exportFormat"></label>
+    <select id="export-format">
+      <option value="image/png">PNG（无损 / 保留透明）</option>
+      <option value="image/jpeg">JPG（体积更小 · 92%）</option>
+      <option value="image/webp">WebP（高压缩）</option>
+    </select>
+    <div id="export-meta" class="export-meta"></div>
+    <div class="row">
+      <button type="button" id="export-close" class="ghost-btn"><span data-text="cancel"></span></button>
+      <button type="submit" id="export-download" class="primary"><span data-text="downloadNow"></span></button>
+    </div>
+  </form>
+</dialog>
+{{editor}}
+</body>
+</html>

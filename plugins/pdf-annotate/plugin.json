@@ -1,0 +1,58 @@
+{
+  "name": "pdf-annotate",
+  "version": "1.0.0",
+  "description": "Annotate PDFs offline with highlights, callout boxes, text notes, handwritten signatures, permanent black redaction, and page management.",
+  "author": {
+    "name": "Mira Official"
+  },
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "PDF Annotate",
+      "displayNameZh": "PDF 批注与脱敏",
+      "descriptionZh": "PDF 高亮批注、方框、文字、手写签名、永久涂黑脱敏与删页调序，支持写回原文件与另存副本。",
+      "permissions": [
+        "artifact:read",
+        "artifact:write"
+      ],
+      "contributes": {
+        "viewers": [
+          {
+            "id": "editor",
+            "title": "PDF Annotate",
+            "titleZh": "PDF 批注与脱敏",
+            "files": {
+              "patterns": [
+                "*.pdf"
+              ]
+            },
+            "mode": "edit",
+            "ui": "pro.mira/ui/viewer.html",
+            "surfaces": [
+              "desktop",
+              "web"
+            ]
+          }
+        ]
+      },
+      "cover": "pro.mira/assets/shot-1.png",
+      "screenshots": [
+        {
+          "src": "pro.mira/assets/shot-1.png",
+          "caption": "Manage multi-page PDFs with thumbnails plus highlight, box, and text annotations offline",
+          "captionZh": "多页 PDF 左侧缩略图管理 + 荧光笔高亮、方框与文字批注，离线渲染并直接写回"
+        },
+        {
+          "src": "pro.mira/assets/shot-2.png",
+          "caption": "Mark permanent black redactions that burn pixels and destroy underlying text streams on save",
+          "captionZh": "永久涂黑脱敏框选机密字段，保存时烧录像素并彻底销毁底层可选文字流"
+        },
+        {
+          "src": "pro.mira/assets/shot-3.png",
+          "caption": "Draw handwritten signatures in black, indigo, or red ink and place them directly onto any page",
+          "captionZh": "内置三色手写签名板（墨黑/靛蓝/印红），签完一键落到合同页面并自由缩放"
+        }
+      ]
+    }
+  }
+}
