@@ -1,0 +1,61 @@
+{
+  "name": "image-annotate",
+  "version": "1.0.0",
+  "description": "Lightweight image annotation and cropping: box, arrow, brush, text callout, mosaic/redaction, crop/rotate/flip, original comparison, and save back.",
+  "author": {
+    "name": "Mira Official"
+  },
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "Image Annotate",
+      "displayNameZh": "图片轻标注",
+      "descriptionZh": "轻量图片标注与裁剪：红框、箭头、画笔、文字、局部马赛克打码、裁剪旋转，保留原图对比并写回文件。",
+      "permissions": [
+        "artifact:read",
+        "artifact:write"
+      ],
+      "contributes": {
+        "viewers": [
+          {
+            "id": "editor",
+            "title": "Image Annotate",
+            "titleZh": "图片轻标注",
+            "files": {
+              "patterns": [
+                "*.png",
+                "*.jpg",
+                "*.jpeg",
+                "*.webp"
+              ]
+            },
+            "mode": "edit",
+            "ui": "pro.mira/ui/editor.html",
+            "surfaces": [
+              "desktop",
+              "web"
+            ]
+          }
+        ]
+      },
+      "cover": "pro.mira/assets/shot-1.png",
+      "screenshots": [
+        {
+          "src": "pro.mira/assets/shot-1.png",
+          "caption": "Annotate images with boxes, arrows, brush strokes, and text callouts with instant drag adjustment",
+          "captionZh": "打开图片直接使用红框、箭头、画笔与文字批注，画完可直接拖拽微调位置与大小"
+        },
+        {
+          "src": "pro.mira/assets/shot-2.png",
+          "caption": "Redact sensitive keys, emails, and phone numbers with pixelate mosaic or solid blackout boxes",
+          "captionZh": "支持局部马赛克与涂黑双模式打码，外发截图前快速遮挡密钥、邮箱与手机号"
+        },
+        {
+          "src": "pro.mira/assets/shot-3.png",
+          "caption": "Crop with aspect presets, rotate, flip, hold to compare original, and save back or as a copy",
+          "captionZh": "内置自由/16:9/4:3/1:1 裁剪、90° 旋转、水平翻转及按住对比原图，支持保存或另存副本"
+        }
+      ]
+    }
+  }
+}

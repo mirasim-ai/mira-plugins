@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="./editor.css">
+<div id="tools">
+  <div class="group">
+    <button id="desktop" data-label="desktop" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg><span></span></button>
+    <button id="phone" data-label="phone" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span></span></button>
+  </div>
+  <button id="refresh" data-label="refresh"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/></svg></button>
+  <div class="end">
+    <span id="state" role="status"></span>
+    <button id="copy" data-label="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg><span></span></button>
+    <button id="save" class="primary" data-label="save" disabled><span></span></button>
+  </div>
+</div>
+<div id="notice" role="status" hidden>
+  <span id="message"></span>
+  <button id="reload" data-label="refresh" hidden><span></span></button>
+  <button id="dismiss" data-label="close">×</button>
+</div>
+<main id="stage">
+  <div id="page" hidden></div>
+  <div id="empty" hidden></div>
+</main>
+<footer>
+  <span id="hint"></span>
+  <span id="size"></span>
+  <button id="language"></button>
+</footer>
+<dialog id="dialog" aria-labelledby="question">
+  <form id="confirm">
+    <strong id="question"></strong>
+    <input id="filename" maxlength="160" autocomplete="off" aria-labelledby="question">
+    <div id="invalid" role="alert"></div>
+    <div class="row">
+      <button type="button" id="back" data-label="cancel"><span></span></button>
+      <button id="accept" class="primary"></button>
+    </div>
+  </form>
+</dialog>
+<script src="./words.js"></script>
+<script src="./preview.js"></script>
+<script src="./artifact.js"></script>
+<script src="./editor.js"></script>

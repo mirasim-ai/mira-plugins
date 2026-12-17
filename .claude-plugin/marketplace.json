@@ -86,6 +86,111 @@
       "author": "Mira",
       "homepage": "https://mira.pro",
       "source": "./plugins/starter-kit"
+    },
+    {
+      "name": "image-annotate",
+      "version": "1.0.0",
+      "description": "轻量图片标注与裁剪：红框、箭头、画笔、文字、局部马赛克打码、裁剪旋转，保留原图对比并写回文件。",
+      "category": "media",
+      "author": "Mira",
+      "homepage": "https://mira.pro",
+      "source": "./plugins/image-annotate",
+      "pro.mira": {
+        "titleZh": "图片轻标注",
+        "descriptionZh": "轻量图片标注与裁剪：红框、箭头、画笔、文字、局部马赛克打码、裁剪旋转，保留原图对比并写回文件。",
+        "kinds": [
+          "viewer"
+        ],
+        "files": {
+          "patterns": [
+            "*.png",
+            "*.jpg",
+            "*.jpeg",
+            "*.webp"
+          ]
+        },
+        "permissions": [
+          "artifact:read",
+          "artifact:write"
+        ]
+      }
+    },
+    {
+      "name": "pdf-annotate",
+      "version": "1.0.0",
+      "description": "PDF 高亮批注、方框、文字、手写签名、永久涂黑脱敏与删页调序，支持写回原文件与另存副本。",
+      "category": "productivity",
+      "author": "Mira",
+      "homepage": "https://mira.pro",
+      "source": "./plugins/pdf-annotate",
+      "pro.mira": {
+        "titleZh": "PDF 批注与脱敏",
+        "descriptionZh": "PDF 高亮批注、方框、文字、手写签名、永久涂黑脱敏与删页调序，支持写回原文件与另存副本。",
+        "kinds": [
+          "viewer"
+        ],
+        "files": {
+          "patterns": [
+            "*.pdf"
+          ]
+        },
+        "permissions": [
+          "artifact:read",
+          "artifact:write"
+        ]
+      }
+    },
+    {
+      "name": "html-point-edit",
+      "version": "1.1.0",
+      "description": "直接点选 HTML 页面上的文字进行修改，保存原件或另存副本。",
+      "category": "productivity",
+      "author": "Mira",
+      "homepage": "https://mira.pro",
+      "source": "./plugins/html-point-edit",
+      "pro.mira": {
+        "titleZh": "HTML 点选改字",
+        "descriptionZh": "直接点选 HTML 页面上的文字进行修改，保存原件或另存副本。",
+        "kinds": [
+          "viewer"
+        ],
+        "files": {
+          "patterns": [
+            "*.html",
+            "*.htm"
+          ]
+        },
+        "permissions": [
+          "artifact:read",
+          "artifact:write"
+        ]
+      }
+    },
+    {
+      "name": "excalidraw-whiteboard",
+      "version": "1.0.0",
+      "description": "离线绘图，导入 Mermaid 流程图，编辑和保存 .excalidraw 文件，导出 PNG 或 SVG。",
+      "category": "productivity",
+      "author": "Mira",
+      "homepage": "https://mira.pro",
+      "source": "./plugins/excalidraw-whiteboard",
+      "pro.mira": {
+        "titleZh": "白板",
+        "descriptionZh": "离线绘图，导入 Mermaid 流程图，编辑和保存 .excalidraw 文件，导出 PNG 或 SVG。",
+        "kinds": [
+          "viewer",
+          "app"
+        ],
+        "files": {
+          "patterns": [
+            "*.excalidraw"
+          ]
+        },
+        "permissions": [
+          "artifact:read",
+          "artifact:write"
+        ]
+      }
     }
   ]
 }

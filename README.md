@@ -12,6 +12,11 @@ English summary is [below](#english).
 | `plugins/video-studio` | 视频工作室：给视频文件加动作条（智能体去口癖、查看大小与哈希）和章节笔记面板 |
 | `plugins/tuanzi-pet` | 团子：Mira 的桌面宠物，一团手绘风的靛蓝小团子，随会话的空闲、运行、等待、失败换动作（纯外观，不要权限） |
 | `plugins/starter-kit` | 官方入门合集：思维导图查看器和视频工作室一次装齐 |
+| `plugins/image-annotate` | 图片轻标注：打开 `.png` / `.jpg` / `.jpeg` / `.webp`，支持框选、箭头、画笔、文字、局部马赛克打码、裁剪旋转与原图对比 |
+| `plugins/pdf-annotate` | PDF 批注与脱敏：离线打开 `.pdf`，支持高亮、方框、文字、手写签名、永久涂黑脱敏与删页调序 |
+| `plugins/html-point-edit` | HTML 点选改字：打开 `.html` / `.htm`，直接点选页面文字改字并写回或另存副本 |
+| `plugins/excalidraw-whiteboard` | 白板（Excalidraw）：离线绘制与编辑 `.excalidraw`，支持 Mermaid 流程图导入与 PNG/SVG 导出 |
+| `tools/` | 插件构建、离线试用页打包与清单校验脚本 |
 | `template/` | 写新插件的起点：一个 `.txt` 查看器和一个统计字数的动作 |
 | `samples/` | 试用插件的示例文件 |
 | `docs/` | [清单写法](docs/manifest.md)、[上架说明](docs/publishing.md) |
@@ -60,6 +65,11 @@ Plugins maintained by the [Mira](https://mira.pro) team, plus a template and doc
 - `plugins/video-studio` — actions for video files (agent filler-word trim, size and hash info) and a chapter-notes panel.
 - `plugins/tuanzi-pet` — Tuanzi, Mira's desktop pet: a hand-drawn indigo blob that changes its animation with your sessions (idle, working, waiting, failed). Appearance only, no permissions.
 - `plugins/starter-kit` — a pack that installs the mindmap viewer and the video studio.
+- `plugins/image-annotate` — lightweight image annotation and cropping (box, arrow, brush, text, mosaic/redaction, crop/rotate) for `.png` / `.jpg` / `.jpeg` / `.webp`.
+- `plugins/pdf-annotate` — offline PDF annotation, handwritten signatures, permanent black redaction, and page management for `.pdf`.
+- `plugins/html-point-edit` — click-to-edit text in static `.html` / `.htm` files and save back or save a copy.
+- `plugins/excalidraw-whiteboard` — offline Excalidraw whiteboard with Mermaid flowchart import and PNG/SVG export for `.excalidraw`.
+- `tools/` — standalone build, offline trial packaging, and manifest validation scripts for the plugins above.
 - `template/` — a starting point: a viewer for `.txt` files and a word-count action.
 
 **Install in Mira:** open Extensions → *Add your own* → *Sources*, add `mirasim-ai/mira-plugins`, then install from the Plugins tab. Mira shows what a plugin asks for before installing it. Plugins are rolling out gradually; if you do not see the Plugins tab yet, it is on its way.
