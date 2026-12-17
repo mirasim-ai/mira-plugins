@@ -1,25 +1,27 @@
-# HTML 点选改字
+# HTML Point Edit
 
-打开工作台里的 `.html` 或 `.htm` 文件，点文字直接输入，按 Esc 取消本次编辑。键盘可用 Tab 聚焦预览区，上下键选择文字，按 Enter 编辑。手机图标切到 390 px 预览。
+English | [Chinese](README.zh-CN.md)
 
-## 先试效果
+Open `.html` or `.htm` files in the workbench, click any text to edit inline, and press `Esc` to cancel the current edit. With a keyboard, press `Tab` to focus the preview, use the Up/Down arrow keys to choose text, and press `Enter` to edit. Click the phone icon to switch to a 390 px preview.
 
-直接打开最新的「HTML点选改字-试用」单文件页面，点示例标题，或用「打开 HTML」换成自己的文件。点「保存」后可以在页内刷新核对，关闭前用「导出副本」带走结果。试用页离线运行，不会写回磁盘原件。若已安装插件并把试用页当成了编辑对象，请改用浏览器打开试用页。
+## Try it first
 
-开发时在仓库根目录用 Node 24 运行 `node tools/html-point-edit/build.mjs`，命令输出可直接打开的 HTML 路径。也可以在命令后指定输出目录。试用页复用插件的编辑器、样式和打包器，仅替换文件读写接口。每次内容有变化都会生成新文件名，旧附件不会自行更新。
+Open the latest generated single-file HTML trial page in a browser, click the sample heading, or click **Open HTML** to load your own file. Click **Save** and reload inside the page to verify; before closing, click **Export copy** to keep your result. The trial page runs completely offline and never writes to disk. If you already installed the plugin and Mira opens the trial page itself inside the editor, open the trial page directly in a browser instead.
 
-## 验证工作台写回
+During development, run `node tools/html-point-edit/build.mjs` from the repository root with Node 24 to print the path of a ready-to-open trial HTML (optionally pass an output directory as the first argument). The trial page reuses the plugin's editor, styles, and packer while swapping out only the file read/write bridge. Every content change generates a new filename and does not overwrite older artifacts.
 
-在已开放插件的本机 Mira 中，进入「设置 → 插件 → Mira 插件 → 手动添加 → 从本地目录添加」，填写包含 `plugin.json` 的 `html-point-edit` 文件夹路径。更新时可直接添加同名新版，无需先卸载。插件声明文件读取和写入权限，旧版安装的历史授权记录可能保留。
+## Verify workbench write-back
 
-- 点「保存」或按 ⌘S / Ctrl+S 写回原文件。「另存副本」在同目录创建文件，编辑器仍指向原件。原件已变动时，可先另存副本再刷新。
-- 更新插件后，先保存改动，再用**文件标题栏**的「⋯ → 刷新」载入新版本。插件内的刷新只重读当前 HTML。
-- 在包含工作台切换支持的客户端，标题栏的「圈选评论」和评论列表使用原生预览，显示已保存的页面。退出圈选并关闭列表后回到编辑器。旧客户端可在插件设置中关闭该文件打开方式，回到原生预览。
+On a local Mira instance with plugins enabled, go to **Settings -> Plugins -> Mira Plugins -> Add your own -> Add from local folder** and select the `html-point-edit` folder containing `plugin.json`. To update, add the newer version with the same name directly without uninstalling first. The plugin requests file read and write permissions; prior grants from an older installation may be retained.
 
-## 本机开发时免重装
+- Click **Save** or press `Cmd+S` / `Ctrl+S` to write back to the original file. **Save a copy** creates a sibling file in the same folder while keeping the editor on the original. If the original changed externally, save a copy first and then refresh.
+- After updating the plugin, save your changes first and use **... -> Refresh** in the **file title bar** to reload the new version. The in-plugin refresh only rereads the current HTML.
+- On clients with workbench plugin switching, the title bar's annotation comments and comment list use the native preview showing the saved page. Exit annotation mode and close the list to return to the editor. On older clients, turn off this file opener in plugin settings to return to the native preview.
 
-本机有持续更新的源码目录时，可在仓库根目录用 `mirasim-publish plugin dev plugins/html-point-edit` 临时挂载。若已安装旧版，先关闭旧版的文件打开方式，避免它优先接管 HTML。每次**本机目录**更新后刷新工作台文件标签即可。挂载不拉取远程代码，同一时间只能挂一个开发插件，重启失效。用 `mirasim-publish plugin dev --off` 结束并恢复之前的打开方式。
+## Local development without reinstalling
 
-## 支持范围
+When iterating on a local checkout, mount it temporarily from the repository root with `mirasim-publish plugin dev plugins/html-point-edit`. If an older copy is already installed, disable its file opener first so it does not take precedence over HTML files. Refresh the workbench file tab after each **local directory** update. Dev mounts never pull remote code; only one dev plugin can be mounted at a time, and mounts reset on restart. Run `mirasim-publish plugin dev --off` to stop and restore the previous opener.
 
-适合 8 MiB 以内的 UTF-8 静态页面。仅替换能对应到源码的文字，保留其他源码。编辑预览不运行脚本，不加载外链或相邻文件，不申请网络或目录权限。动态站点、复杂媒体查询及自定义组件的显示可能不同。
+## Scope & limits
+
+Best suited for UTF-8 static pages up to 8 MiB. Only text mapped back to the source is replaced; the rest of the source is preserved. The edit preview executes no scripts, loads no external links or sibling files, and requests no network or folder permissions. Dynamic sites, complex media queries, and custom components may render differently.
