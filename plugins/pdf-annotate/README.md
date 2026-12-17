@@ -1,22 +1,24 @@
-# PDF 批注与脱敏 · PDF Annotate
+# PDF Annotate
 
-在 Mira 桌面端或网页版打开 `.pdf` 文件，可完全离线完成高亮批注、方框标示、中英文文字批注、手写签名、永久涂黑脱敏以及旋转、调序、删页和合并 PDF。
+English | [Chinese](README.zh-CN.md)
 
-## 试用与安装
+Open `.pdf` files on Mira desktop or web for fully offline highlighting, rectangle callouts, Chinese and English text notes, handwritten signatures, permanent black redaction, and rotating, reordering, deleting, or merging PDF pages.
 
-- **免安装试用**：用浏览器打开单文件试用 HTML，立即载入内置 3 页示例合同与验收单进行体验，也可点击左上角文件名或直接拖入本地 `.pdf` 文件，编辑后点击「导出 PDF」下载真实 PDF 文件。
-- **正式插件安装**：解压插件包，在 Mira 中进入「设置 → 插件 → Mira 插件 → 手动添加 → 从本地目录添加」，选择包含 `plugin.json` 的插件目录即可。
-- **写回原文件与另存副本**：在 Mira 工作台打开 `.pdf` 文件后，点击「保存」或按 `⌘S` / `Ctrl+S` 写回新版本；点击左上角文件名菜单可选择「另存副本」到同目录而不覆盖原件。检测到外部修改时可先另存副本再重新加载。
+## Try & install
 
-## 永久脱敏与排版说明
+- **Offline trial:** Open the generated single-file trial HTML in a browser to load the built-in 3-page sample contract and acceptance sheet, or click the file name in the top left / drag and drop a local `.pdf`. After editing, click **Export PDF** to download a standard PDF file.
+- **Install as a plugin:** Unpack the archive and go to **Settings -> Plugins -> Mira Plugins -> Add your own -> Add from local folder** in Mira, then pick the folder containing `plugin.json`.
+- **Save back & save a copy:** After opening a `.pdf` in the Mira workbench, click **Save** or press `Cmd+S` / `Ctrl+S` to write back a new version. Open the file name menu in the top left and choose **Save a copy** to write to the same folder without overwriting the original. If an external modification is detected, save a copy first and reload.
 
-- **真实永久脱敏**：包含「永久涂黑」区域的页面，在保存或导出时会以 2.5× 高清光栅化并将黑色遮挡直接烧录到像素中，彻底销毁底层 PDF 文字流（无法选中或复制出原文）；未标记脱敏的页面保持原始无损矢量 PDF。
-- **文字批注与手写签名**：文字批注在写入 PDF 时以 3× 高清透明 PNG 嵌入，完整支持中文与英文且不依赖 PDF 内置字体；手写签名支持墨黑、靛蓝与印红三种笔迹，可自由拖动与缩放。
-- **隐私与离线权限**：仅申请当前文件的读写权限（单文件上限 100 MiB），无任何网络访问权限（`connect-src 'none'`），全部渲染与写入在本地完成。
+## Permanent redaction & rendering
 
-## 从源码构建
+- **True permanent redaction:** Any page containing a permanent redaction box is rasterized at 2.5x resolution on save/export with the black mask burned directly into the pixels, permanently destroying the underlying PDF text stream so the original text cannot be selected or copied. Pages without redactions remain lossless vector PDFs.
+- **Text notes & handwritten signatures:** Written into the PDF as 3x transparent PNGs with full Chinese and English support, independent of built-in PDF fonts. Handwritten signatures support black, indigo, and crimson ink and can be freely dragged and scaled.
+- **Privacy & offline permissions:** Requests only read/write access to the current file (up to 100 MiB) with zero network access (`connect-src 'none'`). All rendering and writing happen locally.
 
-发布包已包含编译产物。源码检出后，在仓库根目录使用 Node 24 执行以下命令构建并校验：
+## Build from source
+
+Release archives already include compiled bundles. After checking out the source, run the commands below from the repository root with Node 24:
 
 ```sh
 cd tools/pdf-annotate
@@ -27,4 +29,4 @@ mirasim-publish plugin check plugins/pdf-annotate
 mirasim-publish plugin pack plugins/pdf-annotate
 ```
 
-`build.mjs` 将界面、离线 PDF.js 渲染引擎与 PDF 写入引擎打包至 `plugins/pdf-annotate/pro.mira/ui/build/`，调用 `mirasim-publish plugin check`（及仓库独立 `packPage` 打包器）校验清单与打包体积，并输出离线试用 HTML 与可分发插件 ZIP（可通过参数指定输出目录）。
+`build.mjs` bundles the UI, offline PDF.js renderer, and PDF writer into `plugins/pdf-annotate/pro.mira/ui/build/`, runs `mirasim-publish plugin check` (and the repository's standalone `packPage` packer) to validate the manifest and bundle size, and emits both an offline trial HTML and a distributable plugin ZIP (pass an output directory as an argument to override the destination).
