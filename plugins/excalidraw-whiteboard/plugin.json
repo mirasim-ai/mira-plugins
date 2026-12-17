@@ -1,6 +1,6 @@
 {
   "name": "excalidraw-whiteboard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Draw diagrams offline, import Mermaid flowcharts, edit .excalidraw files and export PNG or SVG.",
   "author": {
     "name": "Mira Official"
