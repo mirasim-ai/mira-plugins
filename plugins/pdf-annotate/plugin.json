@@ -1,6 +1,6 @@
 {
   "name": "pdf-annotate",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Annotate PDFs offline with highlights, callout boxes, text notes, handwritten signatures, permanent black redaction, and page management.",
   "author": {
     "name": "Mira Official"

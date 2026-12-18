@@ -50,6 +50,23 @@ import { PageCanvas } from './components/PageCanvas.jsx'
 import { SignatureModal } from './components/SignatureModal.jsx'
 import { Dialog } from './components/Dialog.jsx'
 
+const COMPACT_SIDEBAR_WIDTH = 780
+const DESKTOP_SIDEBAR_WIDTH = 204
+const DEFAULT_ZOOM = 1.18
+const MIN_ZOOM = 0.25
+const MAX_ZOOM = 2.5
+
+function isCompactWidth(width) {
+  return typeof width === 'number' && width > 0 && width <= COMPACT_SIDEBAR_WIDTH
+}
+
+function computeFitWidthZoom(stageWidth, basePageWidth) {
+  if (!stageWidth || !basePageWidth) return DEFAULT_ZOOM
+  const pad = stageWidth <= 640 ? 32 : 72
+  const avail = Math.max(180, stageWidth - pad)
+  return Math.max(MIN_ZOOM, Math.min(2.2, Math.round((avail / basePageWidth) * 20) / 20))
+}
+
 function App() {
   const [lang, setLang] = useState('zh-CN')
   const t = useMemo(() => createTranslator(lang), [lang])
@@ -65,9 +82,14 @@ function App() {
   const [savedRev, setSavedRev] = useState(0)
 
   // UI state
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [compactSidebar, setCompactSidebar] = useState(() =>
+    typeof window !== 'undefined' && isCompactWidth(window.innerWidth),
+  )
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window === 'undefined' || !isCompactWidth(window.innerWidth),
+  )
   const [activeIndex, setActiveIndex] = useState(0)
-  const [zoom, setZoom] = useState(1.18)
+  const [zoom, setZoom] = useState(DEFAULT_ZOOM)
   const [tool, setTool] = useState('select') // select | highlight | box | text | signature | redaction
   const [colors, setColors] = useState({
     highlight: HIGHLIGHT_COLORS[0].hex,
@@ -86,6 +108,7 @@ function App() {
   const [notice, setNotice] = useState('')
 
   // Refs
+  const rootRef = useRef(null)
   const stageRef = useRef(null)
   const pageElsRef = useRef(new Map())
   const openPickerRef = useRef(null)
@@ -98,23 +121,63 @@ function App() {
   const docMetaRef = useRef(null)
   const revRef = useRef(0)
   const lockScrollUntilRef = useRef(0)
+  const sidebarOpenRef = useRef(sidebarOpen)
+  const compactSidebarRef = useRef(compactSidebar)
+  const desktopSidebarPrefRef = useRef(true)
 
   pagesRef.current = pages
   sourcesRef.current = sources
   docMetaRef.current = docMeta
   revRef.current = rev
+  sidebarOpenRef.current = sidebarOpen
+  compactSidebarRef.current = compactSidebar
 
   const hasHost = !!host?.artifact
   const bound = hasHost && !docMeta?.sample
   const writable = bound && docMeta?.mode === 'edit'
   const readonly = bound && !!docMeta && docMeta.mode !== 'edit'
   const dirty = rev !== savedRev
+  const hasDoc = !!docMeta
+  const statusState = busy ? 'busy' : dirty ? 'dirty' : bound ? (writable ? 'saved' : 'readonly') : 'idle'
+  const statusText = busy ? t('saving') : dirty ? t('unsaved') : bound ? t(writable ? 'saved' : 'readonly') : ''
   const redactionTotal = useMemo(() => countRedactions(pages), [pages])
   const stem = (docMeta?.name || 'document.pdf').replace(/\.pdf$/i, '')
 
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
+
+  // Auto-collapse the thumbnail sidebar into an overlay drawer in narrow panes,
+  // while preserving the user's explicit open/close preference on wide viewports.
+  useEffect(() => {
+    const syncWidth = width => {
+      if (!width) return
+      const nextCompact = isCompactWidth(width)
+      if (nextCompact === compactSidebarRef.current) return
+      compactSidebarRef.current = nextCompact
+      setCompactSidebar(nextCompact)
+      if (nextCompact) {
+        setSidebarOpen(false)
+      } else {
+        setSidebarOpen(desktopSidebarPrefRef.current)
+      }
+    }
+
+    const el = rootRef.current
+    syncWidth(el?.clientWidth || window.innerWidth)
+
+    if (typeof ResizeObserver !== 'undefined' && el) {
+      const ro = new ResizeObserver(entries => {
+        const w = entries[0]?.contentRect?.width ?? el.clientWidth
+        syncWidth(w)
+      })
+      ro.observe(el)
+      return () => ro.disconnect()
+    }
+    const onResize = () => syncWidth(window.innerWidth)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [hasDoc])
 
   useEffect(() => {
     if (host?.ui?.dirty) host.ui.dirty(dirty)
@@ -215,6 +278,17 @@ function App() {
     setNotice('')
     setDocMeta({ name, mode, sample })
     if (!preserveView) {
+      let initialZoom = DEFAULT_ZOOM
+      try {
+        const firstPage = await pdfDoc.getPage(1)
+        const rot = (((firstPage.rotate || 0) % 360) + 360) % 360
+        const base = firstPage.getViewport({ scale: 1, rotation: rot })
+        const viewportW = rootRef.current?.clientWidth || window.innerWidth || 1280
+        const dockedSidebarW = !isCompactWidth(viewportW) && sidebarOpenRef.current ? DESKTOP_SIDEBAR_WIDTH : 0
+        const estStageW = Math.max(200, viewportW - dockedSidebarW)
+        initialZoom = Math.min(DEFAULT_ZOOM, computeFitWidthZoom(estStageW, base.width))
+      } catch {}
+      setZoom(initialZoom)
       setActiveIndex(0)
       if (stageRef.current) stageRef.current.scrollTop = 0
     } else {
@@ -540,6 +614,7 @@ function App() {
       }
       if (k === 'escape') {
         if (selectedId) setSelectedId(null)
+        else if (compactSidebarRef.current && sidebarOpenRef.current) setSidebarOpen(false)
         else setTool('select')
       }
     }
@@ -585,9 +660,7 @@ function App() {
     const page = await doc.getPage(pageItem.sourcePageIndex + 1)
     const rot = (((page.rotate || 0) + pageItem.extraRotation) % 360 + 360) % 360
     const base = page.getViewport({ scale: 1, rotation: rot })
-    const avail = Math.max(320, stage.clientWidth - 96)
-    const next = Math.max(0.5, Math.min(2.2, Math.round((avail / base.width) * 20) / 20))
-    setZoom(next)
+    setZoom(computeFitWidthZoom(stage.clientWidth, base.width))
   }, [activeIndex])
 
   const openCopyDialog = () => {
@@ -621,6 +694,14 @@ function App() {
       setSelectedId(null)
       setEditingTextId(null)
     }
+  }, [])
+
+  const toggleSidebar = useCallback(() => {
+    setSidebarOpen(prev => {
+      const next = !prev
+      if (!compactSidebarRef.current) desktopSidebarPrefRef.current = next
+      return next
+    })
   }, [])
 
   const movePageUp = useCallback(idx => movePage(idx, -1), [movePage])
@@ -679,7 +760,8 @@ function App() {
 
   return (
     <div
-      className="pdf-root"
+      ref={rootRef}
+      className={`pdf-root${compactSidebar ? ' is-compact-sidebar' : ''}`}
       onDragOver={e => e.preventDefault()}
       onDrop={handleDrop}
     >
@@ -688,10 +770,11 @@ function App() {
           <button
             type="button"
             className="icon-btn"
+            data-testid="btn-toggle-sidebar"
             aria-label={t('toggleSidebar')}
             aria-pressed={sidebarOpen}
             title={t('toggleSidebar')}
-            onClick={() => setSidebarOpen(s => !s)}
+            onClick={toggleSidebar}
           >
             <PanelLeft size={16} />
           </button>
@@ -701,6 +784,7 @@ function App() {
               type="button"
               className="file-trigger"
               data-testid="file-menu-btn"
+              title={docMeta.name}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(o => !o)}
             >
@@ -803,8 +887,16 @@ function App() {
             }}
           />
 
-          <span className="status-badge" role="status" data-testid="doc-status" data-dirty={dirty}>
-            {busy ? t('saving') : dirty ? t('unsaved') : bound ? t(writable ? 'saved' : 'readonly') : ''}
+          <span
+            className="status-badge"
+            role="status"
+            data-testid="doc-status"
+            data-dirty={dirty}
+            data-state={statusState}
+            title={statusText || undefined}
+            aria-label={statusText || undefined}
+          >
+            {statusText}
           </span>
         </div>
 
@@ -815,6 +907,7 @@ function App() {
               className={`tool-btn${tool === 'select' ? ' active' : ''}`}
               data-testid="tool-select"
               title={`${t('toolSelect')} (V)`}
+              aria-label={t('toolSelect')}
               aria-pressed={tool === 'select'}
               onClick={() => selectTool('select')}
             >
@@ -826,6 +919,7 @@ function App() {
               className={`tool-btn${tool === 'highlight' ? ' active' : ''}`}
               data-testid="tool-highlight"
               title={`${t('toolHighlight')} (H)`}
+              aria-label={t('toolHighlight')}
               aria-pressed={tool === 'highlight'}
               onClick={() => selectTool('highlight')}
             >
@@ -837,6 +931,7 @@ function App() {
               className={`tool-btn${tool === 'box' ? ' active' : ''}`}
               data-testid="tool-box"
               title={`${t('toolBox')} (R)`}
+              aria-label={t('toolBox')}
               aria-pressed={tool === 'box'}
               onClick={() => selectTool('box')}
             >
@@ -848,6 +943,7 @@ function App() {
               className={`tool-btn${tool === 'text' ? ' active' : ''}`}
               data-testid="tool-text"
               title={`${t('toolText')} (T)`}
+              aria-label={t('toolText')}
               aria-pressed={tool === 'text'}
               onClick={() => selectTool('text')}
             >
@@ -859,6 +955,7 @@ function App() {
               className={`tool-btn${tool === 'signature' ? ' active' : ''}`}
               data-testid="tool-signature"
               title={`${t('toolSign')} (S)`}
+              aria-label={t('toolSign')}
               aria-pressed={tool === 'signature'}
               onClick={() => {
                 selectTool('signature')
@@ -873,6 +970,7 @@ function App() {
               className={`tool-btn redact-tool${tool === 'redaction' ? ' active' : ''}`}
               data-testid="tool-redaction"
               title={`${t('toolRedact')} (X)`}
+              aria-label={t('toolRedact')}
               aria-pressed={tool === 'redaction'}
               onClick={() => selectTool('redaction')}
             >
@@ -931,7 +1029,7 @@ function App() {
             className="icon-btn"
             title={t('zoomOut')}
             aria-label={t('zoomOut')}
-            onClick={() => setZoom(z => Math.max(0.5, Math.round((z - 0.15) * 100) / 100))}
+            onClick={() => setZoom(z => Math.max(MIN_ZOOM, Math.round((z - 0.15) * 100) / 100))}
           >
             <ZoomOut size={15} />
           </button>
@@ -948,7 +1046,7 @@ function App() {
             className="icon-btn"
             title={t('zoomIn')}
             aria-label={t('zoomIn')}
-            onClick={() => setZoom(z => Math.min(2.5, Math.round((z + 0.15) * 100) / 100))}
+            onClick={() => setZoom(z => Math.min(MAX_ZOOM, Math.round((z + 0.15) * 100) / 100))}
           >
             <ZoomIn size={15} />
           </button>
@@ -979,6 +1077,8 @@ function App() {
               type="button"
               className="primary-btn"
               data-testid="btn-save-primary"
+              title={t('save')}
+              aria-label={t('save')}
               disabled={busy || stale || !dirty}
               onClick={() => saveOrExport()}
             >
@@ -990,6 +1090,8 @@ function App() {
               type="button"
               className="primary-btn"
               data-testid="btn-export-primary"
+              title={t('exportPdf')}
+              aria-label={t('exportPdf')}
               disabled={busy}
               onClick={() => saveOrExport(null, true)}
             >
@@ -1040,6 +1142,14 @@ function App() {
       )}
 
       <div className="pdf-body">
+        {sidebarOpen && compactSidebar && (
+          <div
+            className="pdf-sidebar-backdrop"
+            data-testid="sidebar-backdrop"
+            aria-hidden="true"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
         {sidebarOpen && (
           <Sidebar
             pages={pages}
