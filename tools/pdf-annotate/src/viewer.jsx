@@ -14,7 +14,6 @@ import {
   FolderOpen,
   Highlighter,
   Maximize2,
-  Moon,
   MousePointer2,
   PanelLeft,
   PenTool,
@@ -24,7 +23,6 @@ import {
   Save,
   ShieldAlert,
   Square,
-  Sun,
   Trash2,
   Type,
   Undo2,
@@ -52,12 +50,9 @@ import { PageCanvas } from './components/PageCanvas.jsx'
 import { SignatureModal } from './components/SignatureModal.jsx'
 import { Dialog } from './components/Dialog.jsx'
 
-const systemDark = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : { matches: false }
-
 function App() {
   const [lang, setLang] = useState('zh-CN')
   const t = useMemo(() => createTranslator(lang), [lang])
-  const [dark, setDark] = useState(host?.ui?.theme?.dark ?? systemDark.matches)
 
   // Document state
   const [docMeta, setDocMeta] = useState(null) // { name, mode, sample }
@@ -119,17 +114,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
-  }, [lang, dark])
-
-  useEffect(() => {
-    if (host?.ui?.onTheme) return host.ui.onTheme(theme => setDark(!!theme.dark))
-    if (!systemDark.addEventListener) return undefined
-    const onChange = () => setDark(systemDark.matches)
-    systemDark.addEventListener('change', onChange)
-    return () => systemDark.removeEventListener('change', onChange)
-  }, [])
+  }, [lang])
 
   useEffect(() => {
     if (host?.ui?.dirty) host.ui.dirty(dirty)
@@ -978,17 +963,6 @@ function App() {
           </button>
 
           <span className="topbar-divider" />
-
-          <button
-            type="button"
-            className="icon-btn"
-            data-testid="btn-theme-toggle"
-            title={t(dark ? 'themeLight' : 'themeDark')}
-            aria-label={t(dark ? 'themeLight' : 'themeDark')}
-            onClick={() => setDark(d => !d)}
-          >
-            {dark ? <Sun size={15} /> : <Moon size={15} />}
-          </button>
 
           <button
             type="button"

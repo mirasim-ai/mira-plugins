@@ -117,7 +117,7 @@
     },
     {
       "name": "pdf-annotate",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "PDF 高亮批注、方框、文字、手写签名、永久涂黑脱敏与删页调序，支持写回原文件与另存副本。",
       "category": "productivity",
       "author": "Mira",

@@ -1,18 +1,19 @@
 :root {
-  --pdf-bg: var(--background, #ffffff);
+  color-scheme: light;
+  --pdf-bg: #ffffff;
   --pdf-chrome: #f7f7f8;
   --pdf-stage: #eeeff3;
   --pdf-surface: #ffffff;
-  --pdf-fg: var(--foreground, #1a1c1f);
+  --pdf-fg: #1a1c1f;
   --pdf-fg-sub: #5f6368;
   --pdf-fg-muted: #8a8f98;
   --pdf-border: #e4e6eb;
   --pdf-border-strong: #d0d4dc;
   --pdf-hover: #eceef2;
-  --pdf-primary: var(--primary, #2a58c0);
-  --pdf-primary-fg: var(--primary-foreground, #ffffff);
+  --pdf-primary: #2a58c0;
+  --pdf-primary-fg: #ffffff;
   --pdf-primary-soft: rgba(42, 88, 192, 0.11);
-  --pdf-danger: var(--destructive, #b93636);
+  --pdf-danger: #b93636;
   --pdf-danger-soft: rgba(185, 54, 54, 0.1);
   --pdf-warn-bg: #fff6d9;
   --pdf-warn-fg: #7c4d00;
@@ -20,29 +21,6 @@
   --pdf-shadow-page: 0 2px 12px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.06);
   --pdf-shadow-pop: 0 8px 28px rgba(15, 23, 42, 0.14), 0 1px 4px rgba(15, 23, 42, 0.06);
   --pdf-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-}
-
-[data-theme="dark"] {
-  --pdf-bg: var(--background, #1b1b1b);
-  --pdf-chrome: #212123;
-  --pdf-stage: #141416;
-  --pdf-surface: #252528;
-  --pdf-fg: var(--foreground, #ecebe7);
-  --pdf-fg-sub: #a9a8a3;
-  --pdf-fg-muted: #7b7a76;
-  --pdf-border: #323236;
-  --pdf-border-strong: #44444a;
-  --pdf-hover: #2f2f34;
-  --pdf-primary: #7ca4f8;
-  --pdf-primary-fg: #12151e;
-  --pdf-primary-soft: rgba(124, 164, 248, 0.16);
-  --pdf-danger: #ff8078;
-  --pdf-danger-soft: rgba(255, 128, 120, 0.15);
-  --pdf-warn-bg: #3e311a;
-  --pdf-warn-fg: #ffd98a;
-  --pdf-warn-border: #5e4a25;
-  --pdf-shadow-page: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  --pdf-shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 *, *::before, *::after {
@@ -53,6 +31,7 @@ html, body, #app {
   height: 100%;
   margin: 0;
   overflow: hidden;
+  color-scheme: light;
   font: 13px/1.45 var(--pdf-font-sans);
   background: var(--pdf-bg);
   color: var(--pdf-fg);
@@ -63,6 +42,7 @@ html, body, #app {
   display: flex;
   flex-direction: column;
   height: 100%;
+  color-scheme: light;
   background: var(--pdf-bg);
   color: var(--pdf-fg);
 }
@@ -74,6 +54,8 @@ html, body, #app {
   justify-content: center;
   gap: 12px;
   height: 100%;
+  color-scheme: light;
+  background: var(--pdf-bg);
   color: var(--pdf-fg-sub);
 }
 
@@ -232,11 +214,6 @@ html, body, #app {
 
 .tool-btn.redact-tool.active {
   background: #18181b;
-  color: #ffffff;
-}
-
-[data-theme="dark"] .tool-btn.redact-tool.active {
-  background: #ef4444;
   color: #ffffff;
 }
 
@@ -538,11 +515,6 @@ html, body, #app {
 
 .thumb-pill.redact {
   background: #18181b;
-  color: #ffffff;
-}
-
-[data-theme="dark"] .thumb-pill.redact {
-  background: #ef4444;
   color: #ffffff;
 }
 
