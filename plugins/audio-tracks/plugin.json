@@ -1,0 +1,103 @@
+{
+  "name": "audio-tracks",
+  "version": "1.0.0",
+  "description": "Multitrack audio projects: see every stem, set levels, pan, cuts, fades and EQ, hand a passage to an agent with its measurements, and compare the repair before keeping it.",
+  "author": {
+    "name": "Mira Official"
+  },
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "engines": ">=0.0.915",
+      "displayName": "Tracks",
+      "displayNameZh": "分轨",
+      "descriptionZh": "把一首歌的分轨放在一起看、听、调：音量、声像、剪切、淡入淡出、均衡。选中有问题的一段交给智能体修，修完前后对比，满意再采用。",
+      "icon": "pro.mira/icon.png",
+      "cover": "pro.mira/assets/shot-1.webp",
+      "screenshots": [
+        {
+          "src": "pro.mira/assets/shot-1.webp",
+          "caption": "Every stem on one timeline, with its level, mute and solo",
+          "captionZh": "所有分轨在一条时间线上，音量、静音、独奏都在手边"
+        },
+        {
+          "src": "pro.mira/assets/shot-2.webp",
+          "caption": "One track up close: cuts, fades, pan and EQ, none of which touch the sound file",
+          "captionZh": "单独调一条轨道：剪切、淡出、声像、均衡，都不改原文件"
+        },
+        {
+          "src": "pro.mira/assets/shot-3.webp",
+          "caption": "Select a passage, see what sticks out, hand it to an agent with the measurements",
+          "captionZh": "选中一段，看清哪里不对，连同测量结果交给智能体"
+        },
+        {
+          "src": "pro.mira/assets/shot-4.webp",
+          "caption": "Compare before and after, then keep the repair or discard it",
+          "captionZh": "修复前后对照着听，满意再采用，不满意就撤回"
+        }
+      ],
+      "permissions": [
+        "artifact:read",
+        "artifact:write",
+        "artifact:folder",
+        "artifact:handoff"
+      ],
+      "contributes": {
+        "viewers": [
+          {
+            "id": "mix",
+            "title": "Tracks",
+            "titleZh": "分轨",
+            "files": {
+              "patterns": [
+                "*.mix.json"
+              ]
+            },
+            "mode": "edit",
+            "scope": "folder",
+            "ui": "pro.mira/ui/mix.html",
+            "surfaces": [
+              "desktop",
+              "web"
+            ]
+          },
+          {
+            "id": "mix-view",
+            "title": "Tracks",
+            "titleZh": "分轨",
+            "files": {
+              "patterns": [
+                "*.mix.json"
+              ]
+            },
+            "mode": "view",
+            "scope": "folder",
+            "ui": "pro.mira/ui/mix.html",
+            "surfaces": [
+              "desktop",
+              "web"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "make-project",
+            "title": "Make a multitrack project",
+            "titleZh": "建成分轨工程",
+            "files": {
+              "kinds": [
+                "audio"
+              ]
+            },
+            "run": {
+              "agent": {
+                "prompt": "把音频文件 {name}（路径：{file}）和它同一文件夹里的其他分轨建成一个分轨工程：按 audio-tracks 技能里的格式，在合适的位置写一个 .mix.json，不改动任何音频文件。写完告诉我工程文件在哪。",
+                "to": "source"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

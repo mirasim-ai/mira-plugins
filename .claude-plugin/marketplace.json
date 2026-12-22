@@ -191,6 +191,37 @@
           "artifact:write"
         ]
       }
+    },
+    {
+      "name": "audio-tracks",
+      "version": "1.0.0",
+      "description": "分轨工程：看、听、调每条音轨，把有问题的一段交给智能体修，前后对比后再采用。",
+      "category": "media",
+      "author": "Mira",
+      "homepage": "https://mira.pro",
+      "source": "./plugins/audio-tracks",
+      "pro.mira": {
+        "titleZh": "分轨",
+        "descriptionZh": "把一首歌的分轨放在一起看、听、调：音量、声像、剪切、淡入淡出、均衡。选中有问题的一段交给智能体修，修完前后对比，满意再采用。",
+        "kinds": [
+          "viewer",
+          "action"
+        ],
+        "files": {
+          "patterns": [
+            "*.mix.json"
+          ],
+          "kinds": [
+            "audio"
+          ]
+        },
+        "permissions": [
+          "artifact:read",
+          "artifact:write",
+          "artifact:folder",
+          "artifact:handoff"
+        ]
+      }
     }
   ]
 }
