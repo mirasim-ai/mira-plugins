@@ -19,7 +19,7 @@
 | `tools/` | 插件构建、离线试用页打包、清单校验与仓库规范检查脚本 |
 | `template/` | 写新插件的起点：一个 `.txt` 查看器和一个统计字数的动作 |
 | `samples/` | 试用插件的示例文件 |
-| `docs/` | [清单写法](docs/manifest.md)、[上架说明](docs/publishing.md) |
+| `docs/` | [清单写法](docs/manifest.zh-CN.md)、[上架说明](docs/publishing.zh-CN.md) |
 
 ## 在 Mira 里装
 
@@ -32,7 +32,7 @@
 
 1. 把 `template/` 复制成一个新目录，改 `plugin.json` 里的 `name`、`version` 和说明。
 2. 在 Mira 里用「手动添加」→「从本地目录添加」装上这个目录，改完重新装一次就能看到效果。
-3. 想让别人也能装：放进一个公开的 GitHub 仓库，`plugin.json` 放在仓库根目录，按 [上架说明](docs/publishing.md) 打版本标签。
+3. 想让别人也能装：放进一个公开的 GitHub 仓库，`plugin.json` 放在仓库根目录，按 [上架说明](docs/publishing.zh-CN.md) 打版本标签。
 
 一个插件就是一个目录：
 
@@ -45,7 +45,7 @@ my-plugin/
   skills/<name>/SKILL.md   ← 给智能体的技能（可选）
 ```
 
-插件的界面和函数都在沙箱里运行，读写文件只能经过 Mira 交给它的文件句柄，能做什么由清单里声明、装的人同意过的权限决定。详见 [清单写法](docs/manifest.md)。
+插件的界面和函数都在沙箱里运行，读写文件只能经过 Mira 交给它的文件句柄，能做什么由清单里声明、装的人同意过的权限决定。详见 [清单写法](docs/manifest.zh-CN.md)。
 
 ## 参与
 

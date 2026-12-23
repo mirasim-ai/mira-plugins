@@ -1,64 +1,66 @@
-# 上架说明
+# Publishing guide
 
-Mira 的插件市场不托管安装包：一个插件就是一个公开的 GitHub 仓库，平台按你打的版本标签取那一刻的快照，审过之后写进签了名的目录。用户安装时，Mira 会核对下载到的内容和目录里记的哈希，对不上不装。
+English | [Chinese](publishing.zh-CN.md)
 
-## 准备
+Mira's plugin marketplace does not host install packages: a plugin is a public GitHub repository. The platform takes a snapshot at the version tag you push, reviews it, and writes it into a signed catalog. When a user installs it, Mira checks that the downloaded content matches the hash recorded in the catalog; if it does not, it will not install.
 
-- 仓库公开，`plugin.json` 放在仓库根目录（或 `.claude-plugin/plugin.json`）。
-- 每个版本打一个标签，例如 `v1.2.0`，和 `plugin.json` 里的 `version` 一致。已经上架的版本不会再变，要改就发新版本。
-- 源码要在仓库里；压缩、混淆过的代码会转人工审核。
+## Preparation
 
-## 提交上架
+- The repository is public, with `plugin.json` at the repository root (or at `.claude-plugin/plugin.json`).
+- Tag each version, e.g. `v1.2.0`, matching the `version` in `plugin.json`. Published versions are immutable; to change something, publish a new version.
+- The source must be in the repository; minified or obfuscated code goes to manual review.
 
-不用申请，也没有「提交」按钮：**公开仓库加上话题 `mira-plugin`、推一个版本标签，就是提交。**
+## Submitting for listing
 
-平台大约每 10 分钟找一遍带这个话题的公开仓库，只取最新的那个版本标签（`1.2.3` 或 `v1.2.3`）。不想等，可以叫它现在来取（同一个仓库 2 分钟内一次）：
+There is no application and no "submit" button: **a public repository with the `mira-plugin` topic and a pushed version tag is a submission.**
+
+The platform scans public repositories with this topic roughly every 10 minutes and takes only the latest version tag (`1.2.3` or `v1.2.3`). To skip the wait, you can tell it to fetch now (once per 2 minutes for the same repository):
 
 ```sh
 curl -s -X POST https://relay.mirasim.ai/v2/plugins/poke \
-  -H 'content-type: application/json' -d '{"repo":"<你的 GitHub 名>/<仓库名>"}'
-# 新版 Mira 里：~/.mirasim/bin/mirasim-publish plugin submit
+  -H 'content-type: application/json' -d '{"repo":"<your GitHub name>/<repo name>"}'
+# In newer Mira: ~/.mirasim/bin/mirasim-publish plugin submit
 ```
 
-每个版本先过机审的规则检查，**再由人审核**（现在没有「机审过了直接上架」，只改外观的也一样）。审到哪了自己查，不用登录：
+Every version first passes automated rule checks and is **then reviewed by a person** (there is no "auto-approved after the rule check", even for appearance-only changes). Check where yours is, without logging in:
 
 ```sh
-curl -s "https://relay.mirasim.ai/v2/plugins/status?repo=<你的 GitHub 名>/<仓库名>"
-# 新版 Mira 里：~/.mirasim/bin/mirasim-publish plugin status
+curl -s "https://relay.mirasim.ai/v2/plugins/status?repo=<your GitHub name>/<repo name>"
+# In newer Mira: ~/.mirasim/bin/mirasim-publish plugin status
 ```
 
-- 回 `not_found`：仓库不是公开的、没加话题，或者推完还不到 10 分钟。
-- 版本是 `in_review`：在等人看，`waitingFor` 写着原因；上一个通过的版本照常能装。
-- 版本是 `approved`：已经上架。
-- `changes_requested` / `rejected`，或标签出现在 `refused` 里：`findings` 是机器逐条查出的问题，`note` 是审核人的说明。改完换一个新版本号，再打标签推送；平台收过的版本不会变，挪标签没有用。
-- `installs` 是装过它的账号数，`openReports` 是还没处理的用户举报数。
+- `not_found`: the repository is not public, has no topic, or fewer than 10 minutes have passed since the push.
+- A version `in_review`: waiting for a person; `waitingFor` says why. The previously approved version installs as usual.
+- A version `approved`: it is listed.
+- `changes_requested` / `rejected`, or the tag appears under `refused`: `findings` are the issues the machine found one by one, and `note` is the reviewer's explanation. Fix them, use a new version number, and push the tag again; the platform never changes a version it already received, and moving the tag does nothing.
+- `installs` is the number of accounts that installed it, `openReports` the number of unresolved user reports.
 
-审核结束没有通知，也没有承诺的时长。同一个开发者同时在等审核的插件最多 3 个。
+There is no notification when a review finishes and no promised turnaround time. The same developer may have at most 3 plugins under review at once.
 
-## 机审会拦下的
+## What the automated check rejects
 
-| 情况 | 怎么改 |
+| Case | How to fix |
 |---|---|
-| 没有 `plugin.json`，或缺 `name` / `version`，或不是合法 JSON | 补上 |
-| 包里提交了密钥、私钥、令牌 | 从仓库删掉并作废那份密钥，再发新版本 |
-| `.mcp.json` 用 `npx` / `uvx` 拉没钉版本的程序 | 写死版本，例如 `pkg@1.2.3` |
-| 包里有符号链接或硬链接 | 换成文件本身 |
-| `ui`、`functions.entry` 指到 `pro.mira/` 外面，或文件不存在 | 改路径 |
-| 合集成员写法不对，或超过 20 个 | 写成 `插件名@来源名` |
-| 用了保留的名字（如 Mira 等品牌词） | 换个名字 |
+| No `plugin.json`, or missing `name` / `version`, or not valid JSON | Add them |
+| The package contains a secret, private key, or token | Delete it from the repository, revoke that credential, and publish a new version |
+| `.mcp.json` uses `npx` / `uvx` to pull an unpinned program | Pin the version, e.g. `pkg@1.2.3` |
+| The package contains symlinks or hard links | Replace them with the files themselves |
+| `ui` or `functions.entry` points outside `pro.mira/`, or the file does not exist | Fix the path |
+| A bundle member is written incorrectly, or there are more than 20 | Write `plugin-name@source-name` |
+| A reserved name is used (such as "Mira" or other brand names) | Use a different name |
 
-## 审核分三档
+## Three review tiers
 
-1. 只改外观（主题、宠物）：机审通过就上架。
-2. 沙箱里的界面和函数、技能、访问声明过的域名：再由人看一遍。
-3. 会在电脑上运行程序、读密钥、把文件交给智能体：由人仔细看。
+1. Appearance-only changes (themes, pets): listed once the automated check passes.
+2. Sandboxed UI and functions, skills, and declared domains: reviewed by a person once more.
+3. Runs programs on the computer, reads secrets, or hands files to an agent: reviewed carefully by a person.
 
-清单里每个高风险权限，请在说明里写一句为什么需要，审核会快很多。
+For each high-risk permission in the manifest, write one sentence about why it is needed; review goes much faster.
 
-## 上架之后
+## After listing
 
-- **撤回一个版本**：删掉那个版本的标签（`git push origin :refs/tags/v1.2.0`）。新安装退回上一个标签还在的通过版本；已经装了它的人会看到提示，不会自动降级。撤回过的版本号不能再用。
-- **下架**：去掉仓库的 `mira-plugin` 话题。已经装了的人还能继续用，只是不再有更新；话题加回来就恢复。
-- 两样都在平台下一轮（最多 10 分钟）或你主动叫它来取时生效。对审核结论有异议，在本仓库开一个 issue。
-- 用户可以举报插件；举报由平台的人处理，你在状态里只看得到没处理的条数。
-- 平台发现有害（偷数据、冒名、恶意代码）会吊销：已装的会被立即整包停用，并写明原因。
+- **Withdraw a version**: delete the version's tag (`git push origin :refs/tags/v1.2.0`). New installs fall back to the last approved version that still has a tag; people who already installed it see a notice and are not downgraded automatically. A withdrawn version number cannot be reused.
+- **Delist**: remove the repository's `mira-plugin` topic. People who already installed it keep using it, but there are no more updates; adding the topic back restores it.
+- Both take effect on the platform's next round (at most 10 minutes) or when you ask it to fetch. To dispute a review decision, open an issue in this repository.
+- Users can report a plugin; the platform staff handle reports, and you only see the unresolved count in the status.
+- If the platform finds harm (data theft, impersonation, malicious code), it revokes the plugin: installed copies are disabled wholesale immediately, with the reason stated.

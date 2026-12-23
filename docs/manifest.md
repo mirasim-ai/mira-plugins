@@ -1,52 +1,54 @@
-# 清单写法
+# Manifest reference
 
-一个插件的说明都在 `plugin.json` 里（也可以放在 `.claude-plugin/plugin.json`）。前面是通用的几项，Mira 自己的部分写在 `extensions["pro.mira"]` 里。只用到技能（`skills/`）或 MCP 服务（`.mcp.json`）的包不需要 `pro.mira` 这一段。
+English | [Chinese](manifest.zh-CN.md)
 
-完整的例子见 [`template/plugin.json`](../template/plugin.json) 和 [`plugins/mindmap-viewer/plugin.json`](../plugins/mindmap-viewer/plugin.json)。
+A plugin's metadata lives in `plugin.json` (or `.claude-plugin/plugin.json`). The first section holds fields common to all plugin hosts; the Mira-specific fields live under `extensions["pro.mira"]`. A package that only uses a skill (`skills/`) or an MCP server (`.mcp.json`) does not need the `pro.mira` section.
 
-## 通用的几项
+See [`template/plugin.json`](../template/plugin.json) and [`plugins/mindmap-viewer/plugin.json`](../plugins/mindmap-viewer/plugin.json) for complete examples.
 
-| 字段 | 必填 | 说明 |
+## Common fields
+
+| Field | Required | Notes |
 |---|---|---|
-| `name` | 是 | 建议只用小写字母、数字和 `-` |
-| `version` | 是 | 每次发布都要改，例如 `1.2.0` |
-| `description` | | 一句话说明 |
+| `name` | Yes | Use lowercase letters, digits, and `-` only |
+| `version` | Yes | Bump on every release, e.g. `1.2.0` |
+| `description` | | One-line description |
 | `author` | | `{ "name": "…" }` |
-| `homepage` / `repository` / `license` | | 可选 |
+| `homepage` / `repository` / `license` | | Optional |
 
 ## `extensions["pro.mira"]`
 
-| 字段 | 说明 |
+| Field | Notes |
 |---|---|
-| `apiVersion` | 现在是 `1` |
-| `displayName` / `displayNameZh` | 卡片上显示的名字 |
-| `icon` | 图标，`pro.mira/` 里的 PNG / JPEG / WebP，正方形，≤ 128 KB |
-| `cover` | 封面，卡片和详情上整幅显示：最好是它干活时的截图，约 16:9（如 1200×675），≤ 1 MB |
-| `descriptionZh` | 中文说明 |
-| `permissions` | 要的权限，见下文。装的人会先看到这张单子 |
-| `net` | 函数要访问的域名，例如 `["api.example.com"]`；不写就不能联网 |
-| `functions` | `{ "entry": "pro.mira/functions.js", "timeoutSec": 15 }`，单次最长 120 秒 |
-| `contributes` | 插件往 Mira 里加的东西，见下文 |
-| `pack` | 合集：`["插件名@来源名", …]`，最多 20 个。装合集时成员会一个个装上，各自管理 |
+| `apiVersion` | Currently `1` |
+| `displayName` / `displayNameZh` | The name shown on the card |
+| `icon` | Icon: a square PNG / JPEG / WebP under `pro.mira/`, ≤ 128 KB |
+| `cover` | Cover image shown full-width on the card and details page: ideally a screenshot of it working, about 16:9 (e.g. 1200×675), ≤ 1 MB |
+| `descriptionZh` | Chinese description |
+| `permissions` | The permissions it needs, listed below. Users see this list before installing |
+| `net` | Domains the functions may reach, e.g. `["api.example.com"]`; without it the plugin cannot go online |
+| `functions` | `{ "entry": "pro.mira/functions.js", "timeoutSec": 15 }`; a single call may run up to 120 seconds |
+| `contributes` | What the plugin adds to Mira, listed below |
+| `pack` | A bundle: `["plugin-name@source-name", …]`, up to 20. Installing a bundle installs each member, managed individually |
 
-`ui`、`functions.entry` 这类路径都必须指向 `pro.mira/` 目录里的文件。
+Paths such as `ui` and `functions.entry` must point to files inside the `pro.mira/` directory.
 
-## 权限
+## Permissions
 
-| 权限 | 能做什么 |
+| Permission | What it allows |
 |---|---|
-| `artifact:read` | 读打开的那个文件 |
-| `artifact:write` | 写回那个文件（要带上读到时的版本，Mira 会防止覆盖别人的改动） |
-| `artifact:handoff` | 把文件交给智能体处理（提示词只能用清单里写好的模板） |
-| `artifact:folder` | 读整个工程目录（多文件的编辑器用） |
+| `artifact:read` | Read the file that is open |
+| `artifact:write` | Write back to that file (must carry the version it read; Mira prevents overwriting someone else's changes) |
+| `artifact:handoff` | Hand the file to an agent (the prompt must use a template declared in the manifest) |
+| `artifact:folder` | Read the whole project directory (for multi-file editors) |
 
-包里如果有在电脑上运行的程序（本地 MCP 服务、hooks、语言服务），Mira 会自动加一项「在电脑上运行程序」，这是高风险权限。新版本多要了权限时，旧版本继续用，等有人同意了才换。
+If the package runs a program on the computer (a local MCP server, hooks, a language server), Mira automatically adds a "run programs on the computer" item, a high-risk permission. When a new version requests more permissions, the previous version keeps working until someone approves the change.
 
 ## `contributes`
 
-### 查看器 `viewers`
+### Viewers `viewers`
 
-接管某类文件的打开方式。
+Take over how a type of file is opened.
 
 ```json
 {
@@ -60,48 +62,48 @@
 }
 ```
 
-- `files`：按文件名（`patterns`，如 `*.drawio`）、文件种类（`kinds`，如 `video`、`image`、`markdown`）或 MIME（`mime`）匹配，至少写一种；可加 `maxBytes`
-- `mode`：`view` 只看，`edit` 可以改
-- `surfaces`：在哪些端出现
+- `files`: match by file name (`patterns`, e.g. `*.drawio`), file kind (`kinds`, e.g. `video`, `image`, `markdown`), or MIME type (`mime`); specify at least one; `maxBytes` may be added
+- `mode`: `view` is read-only, `edit` allows changes
+- `surfaces`: which surfaces the viewer appears on
 
-### 侧边面板 `panels`
+### Side panels `panels`
 
-停在文件右侧的面板，和查看器一样写 `id`、`title`、`files`、`ui`、`surfaces`。
+A panel docked to the right of the file. Same `id`, `title`, `files`, `ui`, and `surfaces` as a viewer.
 
-### 动作 `actions`
+### Actions `actions`
 
-文件上方动作条里的按钮。`run` 三选一：
+Buttons on the action bar above the file. `run` is one of three:
 
-- `{ "fn": "countWords" }`：调 `functions.js` 里导出的函数
-- `{ "agent": { "prompt": "…{name}…{file}…{selection}…", "to": "source" } }`：交给智能体，`to` 是 `source`（产出这个文件的会话）或 `new`（新会话）
-- `{ "ui": "pro.mira/ui/dialog.html" }`：弹出一个页面
+- `{ "fn": "countWords" }`: call a function exported from `functions.js`
+- `{ "agent": { "prompt": "…{name}…{file}…{selection}…", "to": "source" } }`: hand off to an agent; `to` is `source` (the conversation that produced the file) or `new` (a new conversation)
+- `{ "ui": "pro.mira/ui/dialog.html" }`: open a page
 
-会改文件的动作写 `"writes": true`，并用 `confirmZh` 写一句确认提示。
+An action that modifies the file declares `"writes": true` and provides a confirmation prompt via `confirmZh`.
 
-### 命令和快捷键 `commands` / `keybindings`
+### Commands and keybindings `commands` / `keybindings`
 
 ```json
 "commands": [{ "id": "fit-view", "title": "Fit to Canvas", "titleZh": "适应画布", "run": { "fn": "pingFit" } }],
 "keybindings": [{ "command": "fit-view", "key": "mod+alt+0", "when": "viewer" }]
 ```
 
-Mira 自己的快捷键优先；两个插件冲突时先装的生效。
+Mira's own keybindings take precedence; when two plugins conflict, the one installed first wins.
 
-## 页面里能用的 `space`
+## `space` available to pages
 
-插件页面在沙箱里运行，Mira 提供一个全局对象 `space`：
+Plugin pages run in a sandbox. Mira provides a global object `space`:
 
-| 调用 | 作用 |
+| Call | What it does |
 |---|---|
-| `space.artifact.text()` / `meta()` / `info()` | 读当前文件的文字、元数据、大小与哈希 |
-| `space.artifact.onChange(fn)` | 文件变了 |
-| `space.artifact.setSelection(sel)` / `onSelection(fn)` | 查看器和面板之间同步选中的内容 |
-| `space.artifact.handoff(actionId, selection)` | 用清单里某个 `agent` 动作把文件交给智能体 |
-| `space.storage.get(key)` / `set(key, value)` | 插件自己的小块存储 |
-| `space.ui.toast(text)` / `onCommand(fn)` | 提示一句话；收到命令 |
+| `space.artifact.text()` / `meta()` / `info()` | Read the current file's text, metadata, size, and hash |
+| `space.artifact.onChange(fn)` | The file changed |
+| `space.artifact.setSelection(sel)` / `onSelection(fn)` | Sync the selection between viewers and panels |
+| `space.artifact.handoff(actionId, selection)` | Hand the file to an agent using an `agent` action from the manifest |
+| `space.storage.get(key)` / `set(key, value)` | The plugin's own small storage |
+| `space.ui.toast(text)` / `onCommand(fn)` | Show a one-line message; receive a command |
 
-页面拿到的颜色、字体都是 CSS 变量（`--background`、`--foreground`、`--border`、`--primary`、`--font-sans` 等），照着用就能跟随浅色/深色。
+Pages receive colors and fonts as CSS variables (`--background`, `--foreground`, `--border`, `--primary`, `--font-sans`, etc.); use them to follow the light/dark theme.
 
-## 函数
+## Functions
 
-`functions.js` 导出的函数收到 `(args, ctx)`：`args.handle` 是动作作用的文件，`ctx.artifact.text(handle)` / `ctx.artifact.info(handle)` 读它。返回对象里的 `message` 会显示给用户；返回 `{ "openExternal": "https://…" }` 会在浏览器里打开链接。
+A function exported from `functions.js` receives `(args, ctx)`: `args.handle` is the file the action acts on, and `ctx.artifact.text(handle)` / `ctx.artifact.info(handle)` read it. A `message` in the returned object is shown to the user; returning `{ "openExternal": "https://…" }` opens the link in a browser.

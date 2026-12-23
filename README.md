@@ -19,7 +19,7 @@ Plugins maintained by the [Mira](https://mira.pro) team, along with a starter te
 | `tools/` | Standalone build, offline trial packaging, manifest validation, and repository convention check scripts. |
 | `template/` | Starter template for a new plugin: a `.txt` viewer and a word-count action. |
 | `samples/` | Sample files for trying out plugins. |
-| `docs/` | [Manifest reference](docs/manifest.md) and [Publishing guide](docs/publishing.md) (currently in Chinese). |
+| `docs/` | [Manifest reference](docs/manifest.md) and [Publishing guide](docs/publishing.md). |
 
 ## Install in Mira
 
