@@ -191,22 +191,6 @@
           "artifact:write"
         ]
       }
-    },
-    {
-      "name": "tile-2048",
-      "version": "1.0.0",
-      "description": "等智能体干活时顺手来一局：经典 4×4 与每日同盘挑战、5 步撤回、自动存盘、右边栏显示分数，自适应深浅主题，纯本地零权限。",
-      "category": "appearance",
-      "author": "Mira",
-      "homepage": "https://mira.pro",
-      "source": "./plugins/tile-2048",
-      "pro.mira": {
-        "titleZh": "2048",
-        "descriptionZh": "等智能体干活时顺手来一局：支持经典 4×4 与每日同盘挑战、5 步撤回、自动存盘续玩、右边栏显示当前分，自适应深浅主题，纯本地零权限。",
-        "kinds": [
-          "app"
-        ]
-      }
     }
   ]
 }
