@@ -16,6 +16,7 @@
 | `plugins/pdf-annotate` | [PDF 批注与脱敏](plugins/pdf-annotate/README.zh-CN.md)：离线打开 `.pdf`，支持高亮、方框、文字、手写签名、永久涂黑脱敏与删页调序 |
 | `plugins/html-point-edit` | [HTML 点选改字](plugins/html-point-edit/README.zh-CN.md)：打开 `.html` / `.htm`，直接点选页面文字改字并写回或另存副本 |
 | `plugins/excalidraw-whiteboard` | [白板（Excalidraw）](plugins/excalidraw-whiteboard/README.zh-CN.md)：离线绘制与编辑 `.excalidraw`，支持 Mermaid 流程图导入与 PNG/SVG 导出 |
+| `plugins/tiny-office` | [摸鱼办公室](plugins/tiny-office/README.zh-CN.md)：把会话变成 3D 办公室或教室里的小机器人，可以拍照、录视频分享 |
 | `tools/` | 插件构建、离线试用页打包、清单校验与仓库规范检查脚本 |
 | `template/` | 写新插件的起点：一个 `.txt` 查看器和一个统计字数的动作 |
 | `samples/` | 试用插件的示例文件 |

@@ -191,6 +191,25 @@
           "artifact:write"
         ]
       }
+    },
+    {
+      "name": "tiny-office",
+      "version": "1.0.0",
+      "description": "把每个会话变成一个小机器人，在迷你办公室或教室里上班：谁在干活、谁在等你、谁在摸鱼，一眼就知道。",
+      "category": "appearance",
+      "author": "Mira",
+      "homepage": "https://mira.pro",
+      "source": "./plugins/tiny-office",
+      "pro.mira": {
+        "titleZh": "摸鱼办公室",
+        "descriptionZh": "把每个会话变成一个小机器人，在迷你办公室或教室里上班：谁在干活、谁在等你、谁在摸鱼，一眼就知道。",
+        "kinds": [
+          "app"
+        ],
+        "permissions": [
+          "session:read"
+        ]
+      }
     }
   ]
 }

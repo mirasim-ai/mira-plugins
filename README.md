@@ -16,6 +16,7 @@ Plugins maintained by the [Mira](https://mira.pro) team, along with a starter te
 | `plugins/pdf-annotate` | [PDF Annotate](plugins/pdf-annotate/README.md): offline `.pdf` highlighting, boxes, text, handwritten signatures, permanent black redaction, and page reordering/deletion. |
 | `plugins/html-point-edit` | [HTML Point Edit](plugins/html-point-edit/README.md): click text directly inside `.html` / `.htm` files to edit and save back or save a copy. |
 | `plugins/excalidraw-whiteboard` | [Excalidraw Whiteboard](plugins/excalidraw-whiteboard/README.md): offline `.excalidraw` drawing and editing with Mermaid flowchart import and PNG/SVG export. |
+| `plugins/tiny-office` | [Tiny Office](plugins/tiny-office/README.md): your sessions as little robots in a 3D office or classroom, with photos and clips to share. |
 | `tools/` | Standalone build, offline trial packaging, manifest validation, and repository convention check scripts. |
 | `template/` | Starter template for a new plugin: a `.txt` viewer and a word-count action. |
 | `samples/` | Sample files for trying out plugins. |

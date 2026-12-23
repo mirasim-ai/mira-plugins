@@ -47,6 +47,7 @@ const VALID_PERMS = new Set([
   'artifact:write',
   'artifact:handoff',
   'artifact:folder',
+  'session:read',
 ])
 
 const VALID_SURFACES = new Set(['desktop', 'web', 'phone'])
