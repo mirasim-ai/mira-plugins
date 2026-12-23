@@ -16,7 +16,7 @@ const htmlPreview = (() => {
   ).split(' '))
   const attrs = new Set((
     'class id style lang dir title hidden alt width height align colspan rowspan span open datetime ' +
-    'start reversed placeholder checked disabled selected value rows cols size color face role for ' +
+    'start reversed type placeholder checked disabled selected value rows cols size color face role for ' +
     'viewBox preserveAspectRatio d x y dx dy x1 x2 y1 y2 cx cy r rx ry points transform opacity ' +
     'fill fill-rule fill-opacity stroke stroke-width stroke-linecap stroke-linejoin stroke-dasharray ' +
     'stroke-opacity clip-path mask offset stop-color stop-opacity gradientUnits text-anchor font-size'
@@ -103,6 +103,7 @@ const htmlPreview = (() => {
     const edits = new Set()
     const sheets = []
     const focusable = []
+    const embeds = []
     for (const style of doc.querySelectorAll('style')) {
       sheets.push(sheetFor(style.media ? '@media ' + style.media + '{' + style.textContent + '}' : style.textContent))
     }
@@ -119,7 +120,11 @@ const htmlPreview = (() => {
       }
       if (node.nodeType !== Node.ELEMENT_NODE) return
       const ns = node.namespaceURI
-      if (!(ns === html && tags.has(node.localName)) && !(ns === svg && shapes.has(node.localName))) return
+      if (!(ns === html && tags.has(node.localName)) && !(ns === svg && shapes.has(node.localName))) {
+        // Only the running page shows these. A frame on another site stays empty in Mira's own preview too.
+        if (node.matches('canvas,iframe') && !/^(?:https?:)?\/\//i.test(node.getAttribute('src') ?? '')) embeds.push(parent)
+        return
+      }
       const copy = document.createElementNS(ns, node.localName)
       for (const { name, value } of node.attributes) {
         if (attrs.has(name) || /^(?:data|aria)-/.test(name)) {
@@ -141,7 +146,7 @@ const htmlPreview = (() => {
     const root = document.createDocumentFragment()
     render(doc.documentElement, root)
     const tree = root.firstChild
-    const scripted = Array.from(doc.scripts).some(script => !/json|template/i.test(script.type))
+    const scripts = Array.from(doc.scripts).filter(script => !/json|template/i.test(script.type))
     const chrome = new CSSStyleSheet()
     chrome.replaceSync(
       'html,body{min-height:100%} *{cursor:default!important;animation-play-state:paused!important;transition:none!important}' +
@@ -166,11 +171,29 @@ const htmlPreview = (() => {
       return null
     }
 
-    // Slides and apps often stay hidden until their script lays them out. Ask
-    // once the tree is on screen: does a scripted page show next to none of its text?
-    function needsScript() {
-      if (!scripted) return false
+    // The empty blocks in the page's flow that its scripts name: a list, a table body, an app's root.
+    // Overlays (a toast, a tooltip) and inline bits are empty by design.
+    function unfilled(shown) {
+      if (!scripts.length) return []
+      const names = new Set()
+      for (const { text } of scripts) for (const [, name] of text.matchAll(/["'`#]([\w-]{1,64})(?![\w-])/g)) names.add(name)
+      const linked = scripts.some(script => script.src)
+      return Array.from(tree.querySelectorAll('[id]')).filter(el => {
+        if (el.namespaceURI !== html || !(linked || names.has(el.id)) || el.textContent.trim()) return false
+        if (el.matches('img,input,select,textarea,button,hr,br,progress,meter') || el.querySelector('img,svg,input,select,textarea')) return false
+        const { display, position } = getComputedStyle(el)
+        return !/^inline|^none/.test(display) && !/fixed|absolute/.test(position) && shown(el)
+      })
+    }
+
+    // How much of the page is missing here. Ask once the tree is on screen.
+    // 'most': slides and apps that stay hidden or empty until their script runs. 'some': a page with
+    // plenty of text to edit, whose charts or tables are not there.
+    function missing() {
       const shown = el => el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true
+      const laidOut = tree.getClientRects().length > 0
+      const gaps = embeds.some(el => !laidOut || shown(el)) || unfilled(shown).length > 0
+      if (!scripts.length && !gaps) return ''
       const walker = document.createTreeWalker(tree, NodeFilter.SHOW_TEXT)
       let all = 0
       let seen = 0
@@ -180,7 +203,12 @@ const htmlPreview = (() => {
         all += length
         if (shown(walker.currentNode.parentElement)) seen += length
       }
-      return all ? seen * 20 < all : !Array.from(tree.querySelectorAll('img,svg')).some(shown)
+      // A few characters and no picture: a bare root, or its "Loading…".
+      const bare = seen < 40 && !Array.from(tree.querySelectorAll('img,svg')).some(shown)
+      if (scripts.length && (bare || seen * 20 < all)) return 'most'
+      // Half the text out of sight: sections that fade in on scroll, or tabs.
+      if (!gaps && !(scripts.length && seen * 2 < all)) return ''
+      return seen < 400 ? 'most' : 'some'
     }
 
     function serialize() {
@@ -196,7 +224,7 @@ const htmlPreview = (() => {
     }
 
     return {
-      root, sheets, textAt, serialize, focusable, needsScript,
+      root, sheets, textAt, serialize, focusable, missing,
       run(node) { return texts.get(node) },
       get dirty() { return [...edits].some(run => run.value !== run.saved) },
       saved() { for (const run of edits) run.saved = run.value },

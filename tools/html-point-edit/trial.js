@@ -81,6 +81,7 @@ const files = (() => {
     },
     async ready() {},
     dirty() {},
+    decline() {},
     watch() {},
     onVisible() {}
   }

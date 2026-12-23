@@ -21,6 +21,11 @@ const words = {
     'This page needs its scripts to lay out, so it cannot be shown for editing. Turn off HTML Point Edit from the puzzle button at the top right of the file to see the page.',
     'このページの表示にはスクリプトが必要なため、ここでは編集できません。ファイル右上のパズルボタンで HTML Point Edit をオフにすると、元のページが表示されます。'
   ],
+  partial: [
+    '这个页面有些内容要靠脚本显示，这里看不到，文字仍可以改。要看完整页面，点文件右上角的拼图按钮，关掉「HTML 点选改字」。',
+    'Some of this page is drawn by scripts and is not shown here. You can still edit the text. To see the whole page, turn off HTML Point Edit from the puzzle button at the top right of the file.',
+    'このページの一部はスクリプトで表示されるため、ここには出ません。文字は編集できます。全体を見るには、ファイル右上のパズルボタンで HTML Point Edit をオフにしてください。'
+  ],
   loading: ['正在打开…', 'Opening…', '開いています…'],
   saving: ['正在保存…', 'Saving…', '保存中…'],
   saved: ['已保存', 'Saved', '保存済み'],
