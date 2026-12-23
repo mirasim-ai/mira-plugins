@@ -88,7 +88,9 @@
     // A covered tab may have no layout yet. Look once per load, when there is one.
     if (!checked && page.getClientRects().length) {
       checked = true
-      if (preview.needsScript()) handBack()
+      const missing = preview.missing()
+      if (missing === 'most') handBack()
+      else if (missing) inform('partial')
     }
   }
 
@@ -235,7 +237,7 @@
       const body = shadow.querySelector('body')
       showBlank(body?.textContent.trim() || body?.childElementCount ? '' : 'empty')
       checked = !!blank
-      if (blank && preview.needsScript()) handBack()
+      if (blank && preview.missing()) handBack()
       watchFile()
       stale = saved = false
       highlight(null)
