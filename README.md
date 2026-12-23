@@ -16,7 +16,6 @@ Plugins maintained by the [Mira](https://mira.pro) team, along with a starter te
 | `plugins/pdf-annotate` | [PDF Annotate](plugins/pdf-annotate/README.md): offline `.pdf` highlighting, boxes, text, handwritten signatures, permanent black redaction, and page reordering/deletion. |
 | `plugins/html-point-edit` | [HTML Point Edit](plugins/html-point-edit/README.md): click text directly inside `.html` / `.htm` files to edit and save back or save a copy. |
 | `plugins/excalidraw-whiteboard` | [Excalidraw Whiteboard](plugins/excalidraw-whiteboard/README.md): offline `.excalidraw` drawing and editing with Mermaid flowchart import and PNG/SVG export. |
-| `plugins/tile-2048` | [2048](plugins/tile-2048/README.md): tactile 2048 sliding puzzle with Classic & Daily Challenge modes, 5-step undo, auto-save, right-bar score status, and live light/dark theme sync. Zero permissions required. |
 | `tools/` | Standalone build, offline trial packaging, manifest validation, and repository convention check scripts. |
 | `template/` | Starter template for a new plugin: a `.txt` viewer and a word-count action. |
 | `samples/` | Sample files for trying out plugins. |
