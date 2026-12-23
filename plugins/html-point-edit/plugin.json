@@ -1,6 +1,6 @@
 {
   "name": "html-point-edit",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Click text in an HTML file to edit it, then save the original or a copy.",
   "author": {
     "name": "Mira Official"

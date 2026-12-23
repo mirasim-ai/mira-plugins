@@ -26,4 +26,4 @@ When iterating on a local checkout, mount it temporarily from the repository roo
 
 ## Scope & limits
 
-Best suited for UTF-8 static pages up to 8 MiB. Only text mapped back to the source is replaced; the rest of the source is preserved. The edit preview executes no scripts, loads no external links or sibling files, and requests no network or folder permissions. Dynamic sites, complex media queries, and custom components may render differently.
+Best suited for UTF-8 static pages up to 8 MiB. Only text mapped back to the source is replaced; the rest of the source is preserved. The edit preview executes no scripts, loads no external links or sibling files, and requests no network or folder permissions. Dynamic sites, complex media queries, and custom components may render differently. A page that shows nothing until its scripts run, such as a slide deck or an app prototype, is handed back to Mira's native preview (Mira 0.0.918 and earlier show a note saying how to switch).

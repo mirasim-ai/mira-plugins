@@ -48,6 +48,8 @@ const files = (() => {
 
   return {
     read, save, ready: space.me, info: api.info, watch: api.onChange,
+    // Absent in Mira 0.0.918 and earlier: the note on the page stands in for it.
+    decline: code => space.ui.decline?.(code),
     dirty: space.ui.dirty, visible: space.ui.visible, onSave: space.ui.onSave, onVisible: space.ui.onVisible
   }
 })()
