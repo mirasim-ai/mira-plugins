@@ -12,6 +12,8 @@
   let saved = false
   let stale = false
   let dirty = false
+  let blank = ''
+  let checked = true
   let stopWatch
   const toggle = (id, on) => $(id).setAttribute('aria-pressed', String(on))
 
@@ -27,7 +29,7 @@
     $('save').disabled = !writable || !changed || busy || stale
     $('state').textContent = changed ? t('unsaved') : saved ? t('saved') : ''
     $('state').classList.toggle('dirty', dirty)
-    $('hint').textContent = !meta ? '' : !writable ? t('readonly') : t('hintEdit')
+    $('hint').textContent = !meta || blank ? '' : !writable ? t('readonly') : t('hintEdit')
     $('hint').title = $('hint').textContent
     $('notice').hidden = !notice
     $('notice').classList.toggle('error', !!notice?.error)
@@ -48,7 +50,7 @@
     }
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = t(el.dataset.text)
     page.setAttribute('aria-label', t('keyboard'))
-    $('empty').textContent = t('empty')
+    $('empty').textContent = blank && t(blank)
     $('language').textContent = ['中文', 'EN', '日本語'][lang]
     $('language').title = '中文 / English / 日本語'
     update()
@@ -57,6 +59,21 @@
   function inform(key, error = false, copyName = '') {
     notice = key ? { key, error, copyName } : null
     update()
+  }
+
+  // Say why there is nothing to edit instead of leaving a bare background.
+  function showBlank(key) {
+    blank = key
+    page.hidden = !!key
+    $('empty').hidden = !key
+    $('empty').textContent = key && t(key)
+    update()
+  }
+
+  // Nothing here to edit, and the native preview runs the page: let it take over.
+  function handBack() {
+    showBlank('scripted')
+    files.decline('needs_script')
   }
 
   function resize() {
@@ -68,6 +85,11 @@
     $('size').textContent = pixels + ' px'
     toggle('desktop', !phone)
     toggle('phone', phone)
+    // A covered tab may have no layout yet. Look once per load, when there is one.
+    if (!checked && page.getClientRects().length) {
+      checked = true
+      if (preview.needsScript()) handBack()
+    }
   }
 
   function dialog(key, action, proposed) {
@@ -210,10 +232,10 @@
       shadow.replaceChildren(prepared.root)
       preview = prepared
       meta = next
-      page.hidden = false
       const body = shadow.querySelector('body')
-      $('empty').hidden = !!(body?.textContent.trim() || body?.childElementCount)
-      page.hidden = !$('empty').hidden
+      showBlank(body?.textContent.trim() || body?.childElementCount ? '' : 'empty')
+      checked = !!blank
+      if (blank && preview.needsScript()) handBack()
       watchFile()
       stale = saved = false
       highlight(null)

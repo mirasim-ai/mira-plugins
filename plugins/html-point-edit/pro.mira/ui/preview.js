@@ -67,7 +67,9 @@ const htmlPreview = (() => {
   // Container queries use the simulated viewport, even in a narrow tile.
   // A constructed stylesheet drops imports. Never apply a page's :host rules
   // to the plugin, and never put its style text in the outer document.
-  const units = css => css.replace(/(\d)(vw|vh)\b/gi, (_, n, unit) => n + 'cq' + unit[1])
+  // Skip url(): a base64 picture or font can hold "7vh" by chance, and rewriting it breaks the file.
+  const units = css => css.replace(/url\((?:"[^"]*"|'[^']*'|[^)]*)\)|(\d)(vw|vh)\b/gi,
+    (match, n, unit) => unit ? n + 'cq' + unit[1] : match)
   function sheetFor(css) {
     const sheet = new CSSStyleSheet()
     sheet.replaceSync(css)
@@ -138,6 +140,8 @@ const htmlPreview = (() => {
 
     const root = document.createDocumentFragment()
     render(doc.documentElement, root)
+    const tree = root.firstChild
+    const scripted = Array.from(doc.scripts).some(script => !/json|template/i.test(script.type))
     const chrome = new CSSStyleSheet()
     chrome.replaceSync(
       'html,body{min-height:100%} *{cursor:default!important;animation-play-state:paused!important;transition:none!important}' +
@@ -162,6 +166,23 @@ const htmlPreview = (() => {
       return null
     }
 
+    // Slides and apps often stay hidden until their script lays them out. Ask
+    // once the tree is on screen: does a scripted page show next to none of its text?
+    function needsScript() {
+      if (!scripted) return false
+      const shown = el => el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true
+      const walker = document.createTreeWalker(tree, NodeFilter.SHOW_TEXT)
+      let all = 0
+      let seen = 0
+      while (walker.nextNode()) {
+        const length = walker.currentNode.data.trim().length
+        if (!length) continue
+        all += length
+        if (shown(walker.currentNode.parentElement)) seen += length
+      }
+      return all ? seen * 20 < all : !Array.from(tree.querySelectorAll('img,svg')).some(shown)
+    }
+
     function serialize() {
       const parts = [bom]
       let offset = 0
@@ -175,7 +196,7 @@ const htmlPreview = (() => {
     }
 
     return {
-      root, sheets, textAt, serialize, focusable,
+      root, sheets, textAt, serialize, focusable, needsScript,
       run(node) { return texts.get(node) },
       get dirty() { return [...edits].some(run => run.value !== run.saved) },
       saved() { for (const run of edits) run.saved = run.value },
