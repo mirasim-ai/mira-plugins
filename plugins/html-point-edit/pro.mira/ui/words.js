@@ -16,6 +16,11 @@ const words = {
   hintEdit: ['点文字直接改，按 Esc 取消本次编辑。静态预览不运行脚本。', 'Click text to edit. Esc cancels the edit. Scripts are paused.', '文字をクリックして編集。Esc で取り消します。スクリプトは停止中です。'],
   readonly: ['只读，请检查文件和插件的写入权限。', 'Read only. Check file and plugin write access.', '読み取り専用です。書き込み権限を確認してください。'],
   empty: ['没有可预览的静态内容。此视图不运行脚本。', 'No static content to display. Scripts do not run here.', '静的な内容がありません。スクリプトは実行されません。'],
+  scripted: [
+    '这个页面要靠脚本排版，在改字模式里显示不出来。点文件右上角的拼图按钮，关掉「HTML 点选改字」，就能看到原来的页面。',
+    'This page needs its scripts to lay out, so it cannot be shown for editing. Turn off HTML Point Edit from the puzzle button at the top right of the file to see the page.',
+    'このページの表示にはスクリプトが必要なため、ここでは編集できません。ファイル右上のパズルボタンで HTML Point Edit をオフにすると、元のページが表示されます。'
+  ],
   loading: ['正在打开…', 'Opening…', '開いています…'],
   saving: ['正在保存…', 'Saving…', '保存中…'],
   saved: ['已保存', 'Saved', '保存済み'],
