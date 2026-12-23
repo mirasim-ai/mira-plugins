@@ -1,0 +1,97 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="./game.css">
+<div id="app" class="app" tabindex="0">
+  <div class="shell">
+    <header class="topbar">
+      <div class="mode-group" role="tablist" aria-label="Game mode">
+        <button id="mode-classic" class="mode-btn" role="tab" aria-selected="true" data-mode="classic">
+          <span data-text="classic"></span>
+        </button>
+        <button id="mode-daily" class="mode-btn" role="tab" aria-selected="false" data-mode="daily">
+          <span data-text="daily"></span>
+          <span id="daily-dot" class="daily-dot" hidden aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="actions">
+        <button id="btn-undo" class="icon-btn" type="button" data-title="undo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          <span id="undo-count" class="btn-badge" aria-hidden="true" hidden>0</span>
+        </button>
+        <button id="btn-restart" class="icon-btn" type="button" data-title="restart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button id="btn-sound" class="icon-btn" type="button" data-title="soundOn" aria-pressed="true">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+        </button>
+        <button id="btn-lang" class="text-btn" type="button"><span data-text="langSwitch"></span></button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Scoreboard">
+      <div class="scores">
+        <div class="metric" id="metric-score">
+          <span class="metric-label" data-text="score"></span>
+          <span class="metric-value" id="val-score">0</span>
+          <div id="score-floats" class="score-floats" aria-hidden="true"></div>
+        </div>
+        <div class="metric" id="metric-best">
+          <span class="metric-label" id="label-best" data-text="best"></span>
+          <span class="metric-value" id="val-best">0</span>
+        </div>
+      </div>
+
+      <div class="meta-col">
+        <span id="meta-primary" class="meta-primary"></span>
+        <span id="meta-secondary" class="meta-secondary"></span>
+      </div>
+    </section>
+
+    <div id="confirm-bar" class="confirm-bar" role="alert" hidden>
+      <span id="confirm-text" data-text="confirmRestart"></span>
+      <div class="confirm-actions">
+        <button id="confirm-no" class="pill-btn ghost" type="button"><span data-text="confirmNo"></span></button>
+        <button id="confirm-yes" class="pill-btn danger" type="button"><span data-text="confirmYes"></span></button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div id="board" class="board" role="application" aria-label="2048 game board">
+        <div class="grid-bg" aria-hidden="true">
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        </div>
+        <div id="tile-layer" class="tile-layer" aria-live="polite"></div>
+        <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+        <div id="overlay" class="overlay" hidden>
+          <div class="overlay-card">
+            <div id="overlay-badge" class="overlay-badge" hidden>2048</div>
+            <h2 id="overlay-title" class="overlay-title"></h2>
+            <p id="overlay-sub" class="overlay-sub"></p>
+            <div class="overlay-actions">
+              <button id="overlay-secondary" class="pill-btn ghost" type="button"></button>
+              <button id="overlay-primary" class="pill-btn primary" type="button"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span id="foot-hint" class="foot-hint"></span>
+      <span id="foot-trial" class="foot-trial" hidden></span>
+    </footer>
+  </div>
+</div>
+
+<script src="./words.js"></script>
+<script src="./engine.js"></script>
+<script src="./audio.js"></script>
+<script src="./storage.js"></script>
+<script src="./game.js"></script>
