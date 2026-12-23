@@ -1,6 +1,6 @@
 {
   "name": "html-point-edit",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Click text in an HTML file to edit it, then save the original or a copy.",
   "author": {
     "name": "Mira Official"
@@ -28,6 +28,7 @@
               ]
             },
             "mode": "edit",
+            "defaultOn": false,
             "ui": "pro.mira/ui/editor.html",
             "surfaces": [
               "desktop",
@@ -50,8 +51,8 @@
         },
         {
           "src": "pro.mira/assets/shot-3.png",
-          "caption": "Opens on by default; toggle off anytime from the top-bar puzzle button to return to native preview",
-          "captionZh": "装完默认开启；点顶栏右上角拼图按钮可随时关闭回原生预览，并记住此文件开关"
+          "caption": "Opt in from the file's puzzle menu; native preview stays interactive until you choose edit mode",
+          "captionZh": "从文件右上角插件菜单主动开启；原生预览默认保持交互，选择后进入改字模式"
         }
       ]
     }

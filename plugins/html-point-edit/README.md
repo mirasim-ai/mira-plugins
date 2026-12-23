@@ -4,6 +4,8 @@ English | [Chinese](README.zh-CN.md)
 
 Open `.html` or `.htm` files in the workbench, click any text to edit inline, and press `Esc` to cancel the current edit. With a keyboard, press `Tab` to focus the preview, use the Up/Down arrow keys to choose text, and press `Enter` to edit. Click the phone icon to switch to a 390 px preview.
 
+The plugin is opt-in for each file. Mira keeps the native HTML preview open by default so buttons, forms, and page scripts remain usable. Turn on **HTML Point Edit** from the file's puzzle menu when you want the static edit view. The edit view pauses scripts and page controls by design.
+
 ## Try it first
 
 Open the latest generated single-file HTML trial page in a browser, click the sample heading, or click **Open HTML** to load your own file. Click **Save** and reload inside the page to verify; before closing, click **Export copy** to keep your result. The trial page runs completely offline and never writes to disk. If you already installed the plugin and Mira opens the trial page itself inside the editor, open the trial page directly in a browser instead.
@@ -16,7 +18,7 @@ On a local Mira instance with plugins enabled, go to **Settings -> Plugins -> Mi
 
 - Click **Save** or press `Cmd+S` / `Ctrl+S` to write back to the original file. **Save a copy** creates a sibling file in the same folder while keeping the editor on the original. If the original changed externally, save a copy first and then refresh.
 - After updating the plugin, save your changes first and use **... -> Refresh** in the **file title bar** to reload the new version. The in-plugin refresh only rereads the current HTML.
-- On clients with workbench plugin switching, the title bar's annotation comments and comment list use the native preview showing the saved page. Exit annotation mode and close the list to return to the editor. On older clients, turn off this file opener in plugin settings to return to the native preview.
+- On clients with workbench plugin switching, the title bar's annotation comments and comment list use the native preview showing the saved page. Exit annotation mode and close the list to return to the editor. Turn off this file's plugin switch whenever you need to interact with the page, then turn it back on when you want to edit text.
 
 ## Local development without reinstalling
 

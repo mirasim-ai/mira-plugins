@@ -13,7 +13,7 @@ const words = {
   filename: ['在同一目录保存副本', 'Save a copy in this folder', '同じフォルダーにコピーを保存'],
   invalid: ['请填写新的 .html 或 .htm 文件名', 'Enter a new .html or .htm file name', '新しい .html または .htm ファイル名を入力してください'],
   duplicate: ['文件名已存在，请换一个名字', 'That name is taken. Choose another.', '別の名前を入力してください'],
-  hintEdit: ['点文字直接改，按 Esc 取消本次编辑。静态预览不运行脚本。', 'Click text to edit. Esc cancels the edit. Scripts are paused.', '文字をクリックして編集。Esc で取り消します。スクリプトは停止中です。'],
+  hintEdit: ['点文字直接改，按 Esc 取消本次编辑。本改字模式会暂停脚本和页面控件；要操作页面，请在文件右上角插件菜单关闭本插件，回到原生预览。', 'Click text to edit. Esc cancels the edit. This edit mode pauses scripts and page controls. To use the page, turn off this plugin in the file puzzle menu and return to native preview.', '文字をクリックして編集。Esc で取り消します。この編集モードではスクリプトとページ操作を停止します。ページを操作するには、ファイルのプラグインメニューでこのプラグインをオフにして標準表示へ戻してください。'],
   readonly: ['只读，请检查文件和插件的写入权限。', 'Read only. Check file and plugin write access.', '読み取り専用です。書き込み権限を確認してください。'],
   empty: ['没有可预览的静态内容。此视图不运行脚本。', 'No static content to display. Scripts do not run here.', '静的な内容がありません。スクリプトは実行されません。'],
   loading: ['正在打开…', 'Opening…', '開いています…'],

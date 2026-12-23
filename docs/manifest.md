@@ -62,6 +62,7 @@
 
 - `files`：按文件名（`patterns`，如 `*.drawio`）、文件种类（`kinds`，如 `video`、`image`、`markdown`）或 MIME（`mime`）匹配，至少写一种；可加 `maxBytes`
 - `mode`：`view` 只看，`edit` 可以改
+- `defaultOn`：可选布尔值，匹配文件第一次打开时是否自动选择此查看器，默认是 `true`。静态编辑器或需要保留原生预览的查看器可设为 `false`
 - `surfaces`：在哪些端出现
 
 ### 侧边面板 `panels`
