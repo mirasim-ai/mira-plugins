@@ -79,6 +79,22 @@
       }
     },
     {
+      "name": "classic-themes",
+      "version": "1.0.0",
+      "description": "经典编辑器配色六套：Solarized、Darcula、One Dark、Dracula、Nord、Tokyo Night",
+      "category": "appearance",
+      "author": "Mira",
+      "homepage": "https://mira.pro",
+      "source": "./plugins/classic-themes",
+      "pro.mira": {
+        "titleZh": "经典主题",
+        "descriptionZh": "六套经典编辑器配色：浅色 Solarized，深色 Darcula、One Dark、Dracula、Nord、Tokyo Night。只有颜色，不要任何权限",
+        "kinds": [
+          "theme"
+        ]
+      }
+    },
+    {
       "name": "starter-kit",
       "version": "1.0.0",
       "description": "官方入门合集：思维导图查看器 + 视频工作室",

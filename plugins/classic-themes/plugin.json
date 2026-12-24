@@ -1,0 +1,30 @@
+{
+  "name": "classic-themes",
+  "version": "1.0.0",
+  "description": "Six classic editor color themes for Mira: Solarized (light), Darcula, One Dark, Dracula, Nord and Tokyo Night (dark). Colors only, no permissions.",
+  "author": {
+    "name": "Mira"
+  },
+  "license": "MIT",
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "Classic themes",
+      "displayNameZh": "经典主题",
+      "descriptionZh": "六套经典编辑器配色：浅色 Solarized，深色 Darcula、One Dark、Dracula、Nord、Tokyo Night。只有颜色，不要任何权限。装好后在「设置 › 外观与语言」里选用。",
+      "category": "themes",
+      "icon": "pro.mira/icon.png",
+      "cover": "pro.mira/cover.png",
+      "contributes": {
+        "themes": [
+          "pro.mira/themes/solarized.json",
+          "pro.mira/themes/darcula.json",
+          "pro.mira/themes/one-dark.json",
+          "pro.mira/themes/dracula.json",
+          "pro.mira/themes/nord.json",
+          "pro.mira/themes/tokyo-night.json"
+        ]
+      }
+    }
+  }
+}

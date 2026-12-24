@@ -11,6 +11,7 @@
 | `plugins/mindmap-viewer` | 思维导图查看器：用画布打开 `.mindmap.json` / `.mm`，右侧大纲联动，可让智能体扩写选中的分支 |
 | `plugins/video-studio` | 视频工作室：给视频文件加动作条（智能体去口癖、查看大小与哈希）和章节笔记面板 |
 | `plugins/tuanzi-pet` | 团子：Mira 的桌面宠物，一团手绘风的靛蓝小团子，随会话的空闲、运行、等待、失败换动作（纯外观，不要权限） |
+| `plugins/classic-themes` | [经典主题](plugins/classic-themes/README.zh-CN.md)：六套编辑器配色（Solarized、Darcula、One Dark、Dracula、Nord、Tokyo Night），只有颜色，不要任何权限。 |
 | `plugins/starter-kit` | 官方入门合集：思维导图查看器和视频工作室一次装齐 |
 | `plugins/image-annotate` | [图片轻标注](plugins/image-annotate/README.zh-CN.md)：打开 `.png` / `.jpg` / `.jpeg` / `.webp`，支持框选、箭头、画笔、文字、局部马赛克打码、裁剪旋转与原图对比 |
 | `plugins/pdf-annotate` | [PDF 批注与脱敏](plugins/pdf-annotate/README.zh-CN.md)：离线打开 `.pdf`，支持高亮、方框、文字、手写签名、永久涂黑脱敏与删页调序 |
