@@ -11,6 +11,7 @@ Plugins maintained by the [Mira](https://mira.pro) team, along with a starter te
 | `plugins/mindmap-viewer` | Mindmap Viewer: open `.mindmap.json` / `.mm` files on an interactive canvas with a synced outline sidebar and an action to expand the selected branch with an agent. |
 | `plugins/video-studio` | Video Studio: action bar for video files (filler-word trim via agent, file size and hash) plus a chapter-notes side panel. |
 | `plugins/tuanzi-pet` | Tuanzi: Mira's desktop pet, a hand-drawn indigo blob whose animation follows session state (idle, working, waiting, failed). Appearance only, no permissions required. |
+| `plugins/classic-themes` | [Classic Themes](plugins/classic-themes/README.md): six editor color themes (Solarized, Darcula, One Dark, Dracula, Nord, Tokyo Night). Colors only, no permissions required. |
 | `plugins/starter-kit` | Official starter pack installing both Mindmap Viewer and Video Studio together. |
 | `plugins/image-annotate` | [Image Annotate](plugins/image-annotate/README.md): lightweight annotation and cropping for `.png` / `.jpg` / `.jpeg` / `.webp` (boxes, arrows, brush, text, mosaic/redaction, crop/rotate, and original comparison). |
 | `plugins/pdf-annotate` | [PDF Annotate](plugins/pdf-annotate/README.md): offline `.pdf` highlighting, boxes, text, handwritten signatures, permanent black redaction, and page reordering/deletion. |
