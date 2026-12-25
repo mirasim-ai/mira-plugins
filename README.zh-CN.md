@@ -20,7 +20,7 @@
 | `tools/` | 插件构建、离线试用页打包、清单校验与仓库规范检查脚本 |
 | `template/` | 写新插件的起点：一个 `.txt` 查看器和一个统计字数的动作 |
 | `samples/` | 试用插件的示例文件 |
-| `docs/` | [清单写法](docs/manifest.md)、[上架说明](docs/publishing.md) |
+| `docs/` | [扩展点](docs/extension-points.zh-CN.md)、[清单写法](docs/manifest.md)、[上架说明](docs/publishing.md) |
 
 ## 在 Mira 里装
 
@@ -46,7 +46,7 @@ my-plugin/
   skills/<name>/SKILL.md   ← 给智能体的技能（可选）
 ```
 
-插件的界面和函数都在沙箱里运行，读写文件只能经过 Mira 交给它的文件句柄，能做什么由清单里声明、装的人同意过的权限决定。详见 [清单写法](docs/manifest.md)。
+插件的界面和函数都在沙箱里运行，读写文件只能经过 Mira 交给它的文件句柄，能做什么由清单里声明、装的人同意过的权限决定。详见 [扩展点](docs/extension-points.zh-CN.md)和[清单写法](docs/manifest.md)。
 
 ## 参与
 
