@@ -20,7 +20,7 @@ Plugins maintained by the [Mira](https://mira.pro) team, along with a starter te
 | `tools/` | Standalone build, offline trial packaging, manifest validation, and repository convention check scripts. |
 | `template/` | Starter template for a new plugin: a `.txt` viewer and a word-count action. |
 | `samples/` | Sample files for trying out plugins. |
-| `docs/` | [Manifest reference](docs/manifest.md) and [Publishing guide](docs/publishing.md) (currently in Chinese). |
+| `docs/` | [Extension points](docs/extension-points.md): everything a plugin can add to Mira. [Manifest reference](docs/manifest.md) and [Publishing guide](docs/publishing.md) are currently in Chinese. |
 
 ## Install in Mira
 
@@ -46,7 +46,7 @@ my-plugin/
   skills/<name>/SKILL.md   <- agent skill (optional)
 ```
 
-Plugin pages and functions run inside a sandbox and can access files only through handles granted by Mira, strictly within the permissions declared in the manifest and approved on install. See [docs/manifest.md](docs/manifest.md) for details.
+Plugin pages and functions run inside a sandbox and can access files only through handles granted by Mira, strictly within the permissions declared in the manifest and approved on install. See [docs/extension-points.md](docs/extension-points.md) and [docs/manifest.md](docs/manifest.md) for details.
 
 ## Contributing
 
