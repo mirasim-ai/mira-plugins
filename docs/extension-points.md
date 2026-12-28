@@ -80,8 +80,8 @@ Mira draws the button or the menu item. Your page opens in a popover when it is 
 | `slot` | Where | Mira version |
 |---|---|---|
 | `inbox.header` | The top of the Inbox | 0.0.924 and later |
-| `channel.header` | The title bar of every channel and group. Two plugins show, the rest are in "⋯" | Not released yet: the version after 0.0.928 |
-| `message.menu` | The menu of a message in a channel or group | Not released yet: the version after 0.0.928 |
+| `channel.header` | The title bar of every channel and group. Two plugins show, the rest are in "⋯" | 0.0.928 and later |
+| `message.menu` | The menu of a message in a channel or group | 0.0.928 and later |
 
 A plugin takes one row in the message menu. With one action, that action is the row. With several, the row is your plugin's name and the actions open beside it. An action runs a function or opens a page:
 
