@@ -1,0 +1,126 @@
+:root {
+  --mark: light-dark(#c9530c, #ff9c5a);
+  --ink2: color-mix(in srgb, var(--foreground) 66%, transparent);
+  --ink3: color-mix(in srgb, var(--foreground) 52%, transparent);
+  --line: color-mix(in srgb, var(--foreground) 9%, transparent);
+  --head: 148px;
+  --gut: 20px;
+  --raised: light-dark(var(--background), var(--popover));
+  --ph: 0%;
+}
+html, body, #app { height: 100% }
+body { overflow: hidden; font-size: 13px; line-height: 1.35; user-select: none; -webkit-user-select: none }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+:focus-visible { outline: 2px solid color-mix(in srgb, var(--foreground) 45%, transparent); outline-offset: 2px; border-radius: 6px }
+#app { display: flex; flex-direction: column; position: relative }
+
+.bar { display: flex; align-items: center; gap: 14px; height: 56px; padding: 0 var(--gut) 0 18px; flex: none }
+.play { position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--foreground); color: var(--background); display: grid; place-items: center; flex: none }
+.play:focus-visible { border-radius: 50% }
+.play[disabled] { cursor: default; background: conic-gradient(var(--foreground) var(--loaded, 0%), color-mix(in srgb, var(--foreground) 14%, transparent) 0) }
+.play[disabled]::after { content: ''; position: absolute; inset: 2px; border-radius: 50%; background: var(--background) }
+.play[disabled] svg { position: relative; z-index: 1; color: var(--ink3) }
+.time { font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 500; letter-spacing: .01em; white-space: nowrap }
+.time i { font-style: normal; font-weight: 400; color: var(--ink3); margin-left: 7px }
+.sp { flex: 1 }
+.quiet { height: 28px; padding: 0 10px; border-radius: 7px; color: var(--ink2); white-space: nowrap }
+.quiet:hover { color: var(--foreground); background: color-mix(in srgb, var(--foreground) 6%, transparent) }
+.quiet[disabled] { opacity: .45; pointer-events: none }
+.solid { height: 28px; padding: 0 13px; border-radius: 7px; background: var(--foreground); color: var(--background); font-weight: 500; white-space: nowrap }
+.solid:hover { background: color-mix(in srgb, var(--foreground) 86%, var(--background)) }
+.bar .quiet + .quiet, .bar .quiet + .solid { margin-left: -8px }
+
+.ruler { position: relative; height: 22px; margin: 0 var(--gut) 0 var(--head); flex: none; color: var(--ink3); font-size: 11px; font-variant-numeric: tabular-nums; cursor: default }
+.ruler span { position: absolute; top: 2px; transform: translateX(-50%) }
+.ruler span.first { transform: none }
+
+.stage { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column }
+.lanes { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden auto; padding-bottom: 14px; scrollbar-width: none }
+.lanes::-webkit-scrollbar { display: none }
+.lane { display: flex; flex: 1 0 58px; min-height: 0 }
+.lane:hover, .lane:focus-within { background: color-mix(in srgb, var(--foreground) 3.2%, transparent) }
+.lh { width: var(--head); flex: none; padding: 0 18px 0 20px; display: flex; flex-direction: column; justify-content: center; gap: 9px; min-width: 0 }
+.nm { display: flex; align-items: center; gap: 8px }
+.name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; text-align: left }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mark); flex: none }
+.ms { margin-left: auto; display: flex; gap: 9px; color: var(--ink3); font-size: 11px; font-weight: 600; flex: none }
+.ms button:hover { color: var(--ink2) }
+.ms button[aria-pressed=true] { color: var(--foreground) }
+.lane .ms button { display: none }
+.lane:hover .ms button, .lane:focus-within .ms button, .ms button[aria-pressed=true] { display: block }
+.lv { display: flex; align-items: center; gap: 9px; color: var(--ink3); font-size: 11px; font-variant-numeric: tabular-nums }
+.lv em { font-style: normal; min-width: 32px; text-align: right; white-space: nowrap }
+
+.sl { position: relative; flex: 1; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--foreground) 15%, transparent); cursor: pointer; touch-action: none }
+.sl::before { content: ''; position: absolute; inset: -9px -5px }
+.sl i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--ink2) }
+.sl u { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--foreground) }
+.sl:hover u, .sl:active u { box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 10%, transparent) }
+
+.wv { position: relative; flex: 1; min-width: 0; margin-right: var(--gut); touch-action: none }
+.wv canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none }
+.wv .done { clip-path: inset(0 calc(100% - var(--ph)) 0 0) }
+.wv .picked { clip-path: inset(0 calc(100% - var(--s1, 0%)) 0 var(--s0, 0%)) }
+.off .wv { opacity: .42 }
+.why { position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: var(--ink3); font-size: 12px }
+
+.slim .lh { gap: 0 }
+.slim .name { font-weight: 400; color: var(--ink2); font-size: 12px }
+.slim .lh .name:hover { color: var(--foreground) }
+.focus { flex: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 6px; position: relative }
+.row { display: flex; min-height: 0 }
+.row .lh { justify-content: flex-start; padding-top: 14px; gap: 14px }
+.row .wv { margin-block: 14px }
+.wide { height: 26vh; min-height: 172px; max-height: 260px }
+.under { height: 20vh; min-height: 150px; max-height: 210px; border-top: 1px solid var(--line) }
+.picked-in .under { border-top: 0 }
+.eqrow { position: relative; z-index: 4; background: var(--background) }
+.eqrow .wv { margin-block: 12px; cursor: default }
+.big { display: flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 600; margin-left: -5px; min-width: 0 }
+.big svg { flex: none; color: var(--ink3) }
+.big:hover svg { color: var(--foreground) }
+.big span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ctl { display: grid; gap: 9px }
+.ctl .lb { display: flex; justify-content: space-between; color: var(--ink2); font-size: 12px; font-variant-numeric: tabular-nums }
+.ctl .sl { margin-bottom: 4px }
+.row .ms { margin: 0; gap: 14px; font-size: 12px; font-weight: 500 }
+.k { color: var(--ink2); font-size: 12px }
+.num { font-size: 19px; font-weight: 500; letter-spacing: -.01em; font-variant-numeric: tabular-nums }
+.num small { font-size: 12px; font-weight: 400; color: var(--ink3); margin-left: 3px; letter-spacing: 0 }
+.spec { border-radius: 8px; overflow: hidden; background: color-mix(in srgb, var(--foreground) 3.5%, var(--background)) }
+
+.ph { position: absolute; top: 0; bottom: 14px; width: 1px; background: var(--foreground); z-index: 3; pointer-events: none; left: calc(var(--head) + (100% - var(--head) - var(--gut)) * var(--phn, 0)) }
+.ph::before { content: ''; position: absolute; left: -4px; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--foreground) }
+.ph.out { visibility: hidden }
+.sel { position: absolute; z-index: 2; top: 14px; bottom: 14px; border-inline: 1.5px solid var(--mark); background: color-mix(in srgb, var(--mark) 9%, transparent); pointer-events: none;
+  left: calc(var(--head) + (100% - var(--head) - var(--gut)) * var(--s0n)); width: calc((100% - var(--head) - var(--gut)) * (var(--s1n) - var(--s0n))) }
+.sel.gone { visibility: hidden }
+.tools { position: absolute; z-index: 5; bottom: -19px; display: flex; align-items: center; gap: 2px; height: 38px; padding: 0 5px; border-radius: 11px; background: var(--raised); box-shadow: 0 0 0 1px var(--line), 0 8px 24px -6px rgb(0 0 0 / .22);
+  left: clamp(calc(var(--head) + 100px), calc(var(--head) + (100% - var(--head) - var(--gut)) * (var(--s0n) + var(--s1n)) / 2), calc(100% - 108px)); transform: translateX(-50%) }
+.tools .ic { width: 30px; height: 28px; border-radius: 7px; display: grid; place-items: center; color: var(--ink2) }
+.tools .ic:hover { background: color-mix(in srgb, var(--foreground) 8%, transparent); color: var(--foreground) }
+.tools .solid { margin-left: 5px }
+
+.cmp { flex: 1; min-height: 0; width: 100%; text-align: left; cursor: pointer }
+.cmp .lh { gap: 5px }
+.cmp .wv { margin-block: 0 10px }
+.cmp .t { display: flex; align-items: center; gap: 7px; font-weight: 500 }
+.cmp .t svg { visibility: hidden }
+.cmp[aria-pressed=true] .t svg { visibility: visible }
+.cmp[aria-pressed=false] :is(.t, .num) { color: var(--ink3); font-weight: 400 }
+.mini { display: flex; height: 58px; flex: none }
+.mini .lh { padding-right: 12px }
+.note { color: var(--mark); font-size: 12px }
+
+.empty { flex: 1; display: grid; place-content: center; justify-items: center; gap: 18px; color: var(--ink2); padding: 24px; text-align: center }
+.empty ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; color: var(--ink2); max-height: 50vh; overflow: auto; font-size: 13px }
+.pop { position: absolute; z-index: 9; top: 50px; right: var(--gut); width: min(300px, calc(100% - 40px)); max-height: min(420px, 70%); overflow: auto; padding: 6px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--line), 0 14px 40px -10px rgb(0 0 0 / .28) }
+.pop button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 9px; border-radius: 7px; text-align: left; color: var(--ink2) }
+.pop button:hover { background: color-mix(in srgb, var(--foreground) 6%, transparent) }
+.pop button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.pop svg { flex: none; visibility: hidden }
+.pop [aria-checked=true] { color: var(--foreground) }
+.pop [aria-checked=true] svg { visibility: visible }
+
+@media (max-width: 560px) { :root { --head: 116px; --gut: 12px } .lh { padding-inline: 12px 12px } .bar { padding-left: 12px } .lane:hover .ms button[aria-pressed=false] { display: none } }
+@media (prefers-reduced-motion: no-preference) { .sl u { transition: box-shadow .12s } }
